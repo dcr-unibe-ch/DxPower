@@ -13,6 +13,7 @@ This package provides functions for power analysis in diagnostic studies.
 
 Authors:
 \itemize{
+  \item Maia Muresan \email{iulia-maia.muresan@unibe.ch}
   \item Ainesh Sewak \email{ainesh.sewak@unibe.ch}
 }
 
