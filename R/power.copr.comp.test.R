@@ -348,7 +348,8 @@ power.copr.comp.test <- function(N = NULL,
     psi.nd = if (design == "paired") psi.nd,
     variance = if (design == "unpaired") variance,
     exact = if (design == "unpaired") exact,
-    exact_rule = if (exact && !is.null(power)) exact_rule
+    exact_rule = if (exact && !is.null(power)) exact_rule,
+    per_arm = (design == "unpaired")
   )
 }
 

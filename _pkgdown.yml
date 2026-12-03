@@ -1,0 +1,8 @@
+url: https://dcr-unibe-ch.github.io/DxPower/
+template:
+  bootstrap: 5
+  light-switch: true
+  math-rendering: mathjax
+navbar:
+  structure:
+    right: [search, github]
