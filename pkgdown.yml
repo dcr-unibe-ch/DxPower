@@ -1,5 +1,10 @@
 pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
-articles: {}
-last_built: 2026-11-20T17:05Z
+articles:
+  comparative_design: comparative_design.html
+  DxPower: DxPower.html
+last_built: 2026-12-03T00:31Z
+urls:
+  reference: https://dcr-unibe-ch.github.io/DxPower/reference
+  article: https://dcr-unibe-ch.github.io/DxPower/articles

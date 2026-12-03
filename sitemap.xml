@@ -1,17 +1,21 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
-<url><loc>/404.html</loc></url>
-<url><loc>/LICENSE.html</loc></url>
-<url><loc>/authors.html</loc></url>
-<url><loc>/index.html</loc></url>
-<url><loc>/news/index.html</loc></url>
-<url><loc>/reference/DxPower-package.html</loc></url>
-<url><loc>/reference/index.html</loc></url>
-<url><loc>/reference/paired_bounds.html</loc></url>
-<url><loc>/reference/power.copr.comp.emp.html</loc></url>
-<url><loc>/reference/power.copr.comp.test.html</loc></url>
-<url><loc>/reference/power.copr.emp.html</loc></url>
-<url><loc>/reference/power.copr.test.html</loc></url>
-<url><loc>/reference/rho_to_psi.html</loc></url>
-<url><loc>/reference/ss.copr.conv.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/404.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/LICENSE.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/articles/DxPower.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/articles/comparative_design.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/articles/index.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/authors.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/index.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/news/index.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/reference/DxPower-package.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/reference/find_n.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/reference/index.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/reference/paired_bounds.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/reference/power.copr.comp.emp.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/reference/power.copr.comp.test.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/reference/power.copr.emp.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/reference/power.copr.test.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/reference/rho_to_psi.html</loc></url>
+<url><loc>https://dcr-unibe-ch.github.io/DxPower/reference/ss.copr.conv.html</loc></url>
 </urlset>
 
