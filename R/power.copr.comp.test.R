@@ -267,6 +267,12 @@ power.copr.comp.test <- function(N = NULL,
   if (design == "paired") {
     # the correlation is converted once, at the alternative; everything below
     # works with the discordance (default: lower Stark bound)
+    
+    # non-inferiority needs an explicit dependence assumption
+    if (type.se == "ni" && is.null(psi.d) && is.null(rho.d))
+      stop("Non-inferiority needs psi.d or rho.d. See paired_bounds().")
+    if (type.sp == "ni" && is.null(psi.nd) && is.null(rho.nd))
+      stop("Non-inferiority needs psi.nd or rho.nd. See paired_bounds().")
     psi.d  <- resolve_psi(psi.d,  rho.d,  se.c, se.e, "d")
     psi.nd <- resolve_psi(psi.nd, rho.nd, sp.c, sp.e, "nd")
     check_paired(se.c, se.e, sp.c, sp.e, psi.d, psi.nd,
