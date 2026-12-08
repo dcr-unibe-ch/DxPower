@@ -234,7 +234,7 @@ specificities. For example:
 ```{r paired-bounds}
 paired_bounds(
   se.c = 0.81, # expected sensitivity for the comaprator
-  se.e = 0.90, # expected senistivity for the experimental
+  se.e = 0.90, # expected sensitivity for the experimental
   sp.c = 0.66, # expectd specifity fro the compartors 
   sp.e = 0.80  # expectd specifity fro the expeirknatl
 )
