@@ -61,7 +61,7 @@ evaluation for confirmatory diagnostic accuracy studies with:
   or logit) for single-test designs, Wald-type methods for unpaired
   comparisons, and Miettinen-based and Liu score methods for paired
   comparisons. Exact binomial power calculations are also available for
-  single-test designs and for unpaired comparisons only.
+  single-test designs and for unpaired comparisons only (experimental).
 
 Extensions to continuous endpoints and more general co-primary
 objectives are planned.
