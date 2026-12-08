@@ -21,8 +21,10 @@ Description: DxPower provides methodology for sample size determination and
     asymptotic theory and are structured to allow flexible extension 
     to additional endpoint types and study objectives.
 License: GPL (>= 3)
+URL: https://dcr-unibe-ch.github.io/DxPower/,
+    https://github.com/dcr-unibe-ch/DxPower
+BugReports: https://github.com/dcr-unibe-ch/DxPower/issues
 Encoding: UTF-8
-LazyData: true
 Suggests: 
     testthat (>= 3.0.0),
     knitr,
