@@ -9,7 +9,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/dcr-unibe-ch/DxPower/blob/improve-vignettes-clean/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/dcr-unibe-ch/DxPower/blob/main/DESCRIPTION)
 
 Muresan M, Sewak A (2026). *DxPower: Sample Size and Power Calculations
 for Confirmatory Diagnostic Accuracy Studies*. R package version 0.3.0,
