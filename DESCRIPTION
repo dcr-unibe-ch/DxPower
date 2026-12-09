@@ -1,7 +1,7 @@
 Package: DxPower
 Type: Package
 Title: Sample Size and Power Calculations for Confirmatory Diagnostic Accuracy Studies
-Version: 0.1.0
+Version: 0.3.0
 Authors@R: 
     c(
       person("Maia", "Muresan", 
@@ -11,21 +11,22 @@ Authors@R:
              email = "ainesh.sewak@unibe.ch", 
              role = c("aut"))
     )
-Description: DxPower provides methodology for sample size determination and 
-    power evaluation in confirmatory studies with co-primary endpoints. 
-    The package is designed to support binary and continuous outcomes, 
-    including diagnostic accuracy measures such as sensitivity and 
-    specificity. It accommodates superiority and non-inferiority 
-    hypotheses and combination testing strategies within an 
-    intersection-union testing framework. The methods are based on 
-    asymptotic theory and are structured to allow flexible extension 
-    to additional endpoint types and study objectives.
+Description: Sample size and power calculations for confirmatory diagnostic 
+            accuracy studies with sensitivity and specificity as binary co-primary endpoints.
+            Covers single-test designs and paired and unpaired comparative designs, with 
+            superiority or non-inferiority hypotheses for the comparative designs.
+            Calculations are mainly based on normal approximations, with simulation-based power for some designs.
 License: GPL (>= 3)
+URL: https://dcr-unibe-ch.github.io/DxPower/,
+    https://github.com/dcr-unibe-ch/DxPower
+BugReports: https://github.com/dcr-unibe-ch/DxPower/issues
 Encoding: UTF-8
-LazyData: true
-RoxygenNote: 7.3.3
 Suggests: 
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
 Imports:
     stats
+VignetteBuilder: knitr
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1

@@ -249,6 +249,17 @@ power.copr.comp.test <- function(N = NULL,
   check_num(delta.se, "delta.se", -1, 1)
   check_num(delta.sp, "delta.sp", -1, 1)
 
+  # negative margins are not allowed
+  if (delta.se < 0 || delta.sp < 0)
+    stop("delta.se and delta.sp must be non-negative.")
+
+  # a margin without type = "ni" is ignored
+  if (type.se == "sup" && delta.se != 0)
+    warning("delta.se is ignored because type.se = \"sup\".")
+  if (type.sp == "sup" && delta.sp != 0)
+    warning("delta.sp is ignored because type.sp = \"sup\".")
+
+
   if (exact) {
     if (design == "paired")
       stop("exact = TRUE is only available for design = \"unpaired\".")
@@ -267,8 +278,24 @@ power.copr.comp.test <- function(N = NULL,
   if (design == "paired") {
     # the correlation is converted once, at the alternative; everything below
     # works with the discordance (default: lower Stark bound)
+
+    # non-inferiority needs an explicit dependence assumption
+    if (type.se == "ni" && is.null(psi.d) && is.null(rho.d))
+      stop("Non-inferiority needs psi.d or rho.d. See paired_bounds().")
+    if (type.sp == "ni" && is.null(psi.nd) && is.null(rho.nd))
+      stop("Non-inferiority needs psi.nd or rho.nd. See paired_bounds().")
     psi.d  <- resolve_psi(psi.d,  rho.d,  se.c, se.e, "d")
     psi.nd <- resolve_psi(psi.nd, rho.nd, sp.c, sp.e, "nd")
+    # psi = 0 (given directly, or from rho = 1) leaves no variance
+    if (type.se == "ni" && psi.d == 0)
+      stop("psi.d must be greater than 0 for non-inferiority.")
+    if (type.sp == "ni" && psi.nd == 0)
+      stop("psi.nd must be greater than 0 for non-inferiority.")
+    # psi = 0 (given directly, or from rho = 1) leaves no variance
+    if (type.se == "ni" && psi.d == 0)
+      stop("psi.d must be greater than 0 for non-inferiority.")
+    if (type.sp == "ni" && psi.nd == 0)
+      stop("psi.nd must be greater than 0 for non-inferiority.")
     check_paired(se.c, se.e, sp.c, sp.e, psi.d, psi.nd,
                  delta.se, delta.sp, type.se, type.sp)
   } else {
@@ -348,7 +375,8 @@ power.copr.comp.test <- function(N = NULL,
     psi.nd = if (design == "paired") psi.nd,
     variance = if (design == "unpaired") variance,
     exact = if (design == "unpaired") exact,
-    exact_rule = if (exact && !is.null(power)) exact_rule
+    exact_rule = if (exact && !is.null(power)) exact_rule,
+    per_arm = (design == "unpaired")
   )
 }
 

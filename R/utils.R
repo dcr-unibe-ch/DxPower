@@ -130,22 +130,46 @@ exact_n <- function(pw, power, N_asym, rule = c("first", "stays_above"),
   }
 }
 
-# Result object shared by all power / sample size functions: an object of class
-# "power.htest" (printed by stats:::print.power.htest). `n` is the total sample
-# size and `power` the achieved overall power; `...` are design-specific
-# extras (e.g. ci_method, type.se). NULL entries are dropped.
+# Result object shared by all power / sample size functions:
+# an object of class "power.htest" (printed by stats:::print.power.htest).
+# n is the sample size per arm if per_arm = TRUE,
+# and the total sample size otherwise.
+# power is the calculated overall power.
+# ... contains design-specific extras. NULL entries are dropped.
+
 power_htest <- function(method, n, n_dis, n_nondis, prev, sig.level,
                         alternative, power, power_se, power_sp,
-                        target_power = NULL, ...) {
+                        target_power = NULL, ..., per_arm = FALSE) {
+
   res <- list(n = n, n_dis = n_dis, n_nondis = n_nondis, prev = prev,
               sig.level = sig.level, alternative = alternative,
               power = power, power_se = power_se, power_sp = power_sp,
               target_power = target_power, ...)
+
   res <- res[!vapply(res, is.null, logical(1))]
-  res$note <- "n is the total sample size."
+
+  res$note <- if (per_arm) {
+    "n is the sample size per arm (1:1 allocation)."
+  } else {
+    "n is the total sample size."
+  }
+
   res$method <- method
   structure(res, class = "power.htest")
 }
+
+# One-row data frame from a power.htest result
+#' @export
+#' @noRd
+as.data.frame.power.htest <- function(x, row.names = NULL, optional = FALSE, ...) {
+  out <- as.data.frame(
+    lapply(unclass(x), function(z) if (length(z) == 0) NA else z),
+    stringsAsFactors = FALSE
+  )
+  rownames(out) <- row.names
+  out
+}
+
 
 # "method" string of a power.htest: design, approximation, co-primary IUT.
 power_method <- function(design, approx, analysis = c("power", "samplesize")) {

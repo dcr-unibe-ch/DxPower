@@ -1,0 +1,659 @@
+---
+title: "DxPower"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+
+vignette: >
+  %\VignetteIndexEntry{DxPower}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+# Introduction
+
+`DxPower` is an R package for planning confirmatory diagnostic
+accuracy studies with binary co-primary
+endpoints (sensitivity and specificity). It provides tools for sample size determination and
+power evaluation under prespecified study assumptions.
+
+This vignette illustrates how to perform and interpret
+sample size and power calculations for single-test
+diagnostic accuracy studies. Further details on the
+underlying statistical methodology are provided at the end. Comparative designs are described in a separate
+`vignette("comparative_design")`.
+
+Load the package into your R session:
+
+```{r setup}
+library(DxPower)
+```
+
+Detailed function documentation can be accessed using:
+
+```{r, eval = FALSE}
+?power.copr.test # single-test design
+```
+
+# Single-test design
+
+Consider planning a confirmatory diagnostic accuracy study
+evaluating an experimental diagnostic test. All participants will undergo the new diagnostic test
+and the reference standard, which is used to determine
+their true disease status.
+
+The diagnostic test provides a binary result
+(positive or negative). 
+
+The objective of the study is to demonstrate that the sensitivity (Se)
+and specificity (Sp) of the new test exceed
+prespecified minimum acceptable values. The study is considered successful only if both null
+hypotheses are rejected.
+
+$$
+H_{0,\mathrm{Global}} =
+H_{0,\mathrm{Se}} \cup H_{0,\mathrm{Sp}}.
+$$
+
+## Planning Assumptions
+
+The main function for a single-test design is
+`power.copr.test()`.
+
+At the planning stage, no data from the planned study
+are available. The following study assumptions must be specified through the function arguments:
+
+| Argument | Description |
+|---|---|
+| `prev` | Assumed disease prevalence |
+| `se.e` | Expected sensitivity |
+| `se.min` | Minimum acceptable sensitivity |
+| `sp.e` | Expected specificity |
+| `sp.min` | Minimum acceptable specificity |
+
+Depending on the calculation objective, exactly one of the following arguments
+must be specified:
+
+| Argument | Calculation objective |
+|---|---|
+| `power` | Determine the required total sample size |
+| `N` | Evaluate power for a fixed total sample size |
+
+All probabilities must be entered as proportions
+rather than percentages.
+
+The following optional arguments control the
+statistical calculation:
+
+| Argument | Default | Available options |
+|---|---|---|
+| `alpha` | `0.025` | Significance level |
+| `ci_method` | `"wald"` | `"wald"` or `"logit"` |
+| `alternative` | `"one.sided"` | `"one.sided"` or `"two.sided"` |
+| `exact` | `FALSE` | Normal approximation or exact binomial power (experimental) |
+
+The `"wald"` method performs the calculation on the
+original probability scale using the null variance,
+whereas the `"logit"` method uses a logit-transformed
+normal approximation.The choice of approximation should be consistent
+with the statistical analysis planned for the study.
+
+
+# Examples
+
+## Example 1: Determining the required sample size
+
+Suppose a diagnostic accuracy study is planned under
+the following assumptions:
+
+| Study assumption | Value |
+|---|---:|
+| Expected disease prevalence | 50% |
+| Expected sensitivity | 85% |
+| Minimum acceptable sensitivity | 70% |
+| Expected specificity | 85% |
+| Minimum acceptable specificity | 65% |
+| Target overall power | 80% |
+| One-sided significance level | 2.5% |
+
+The required total sample size can be obtained by
+specifying the desired overall power and leaving
+`N` unspecified.
+
+```{r single-sample-size}
+ss_joint <- power.copr.test(
+  power = 0.80,
+  prev = 0.50,
+  se.e = 0.85,
+  se.min = 0.70,
+  sp.e = 0.85,
+  sp.min = 0.65
+)
+
+ss_joint
+```
+
+The function determines the smallest integer total
+sample size for which the calculated overall power
+reaches the desired target.
+
+Under these assumptions, and an assumed
+disease prevalence of `r 100 * ss_joint$prev`%, the required
+total sample size is `r ss_joint$n` participants, with
+`r ss_joint$n_dis` expected diseased and
+`r ss_joint$n_nondis` expected non-diseased participants.
+The achieved overall power is
+`r sprintf("%.2f", 100 * ss_joint$power)`%, with endpoint-specific
+powers of `r sprintf("%.2f", 100 * ss_joint$power_se)`% for
+sensitivity and `r sprintf("%.2f", 100 * ss_joint$power_sp)`%
+for specificity. The endpoint-specific powers do not need to be equal,
+provided that their product reaches the target overall power.
+
+## Example 2: Evaluating power for a fixed sample size
+
+Suppose that recruitment constraints limit the
+study to 122 participants.  Using the same planning
+assumptions as in Example 1, we now aim to determine
+the overall power achievable with this sample size.
+
+Instead of specifying the desired power, we now
+specify the available total sample size through
+the argument `N`.
+
+```{r single-fixed-power}
+pwr_fixed <- power.copr.test(
+  N = 122,
+  prev = 0.50,
+  se.e = 0.85,
+  se.min = 0.70,
+  sp.e = 0.85,
+  sp.min = 0.65
+)
+
+pwr_fixed
+```
+
+The function returns the power for each endpoint and the overall power achieved
+with 122 participants for the assumed prevalence of `r 100 * pwr_fixed$prev`%.
+The calculated overall power is `r sprintf("%.2f", 100 * pwr_fixed$power)`%,
+with endpoint-specific powers of `r sprintf("%.2f", 100 * pwr_fixed$power_se)`%
+for sensitivity and `r sprintf("%.2f", 100 * pwr_fixed$power_sp)`%
+for specificity.
+
+This calculation is particularly useful when the
+available sample size is determined by recruitment
+capacity or other practical constraints.
+
+## Example 3: Comparing the Wald and logit approximations
+
+The same sample size calculation can be performed
+using the logit-transformed normal approximation by setting `ci_method = "logit"`. All other planning assumptions remain unchanged.
+
+
+```{r single-logit}
+ss_logit <-  power.copr.test(
+  power = 0.80,
+  prev = 0.50,
+  se.e = 0.85,
+  se.min = 0.70,
+  sp.e = 0.85,
+  sp.min = 0.65,
+  ci_method = "logit"
+)
+
+ss_logit
+```
+
+The results obtained using the two approximations
+can be compared directly.
+
+```{r single-method-comparison}
+data.frame(
+  Method = c("Wald", "Logit"),
+  N = c(ss_joint$n, ss_logit$n),
+  Power = c(ss_joint$power, ss_logit$power)
+)
+```
+
+Under the same planning assumptions, the Wald approximation
+requires `r ss_joint$n` participants, whereas the logit
+approximation requires `r ss_logit$n` participants.
+Both methods achieve the target overall power of approximately 80%.
+
+Differences in the required sample size arise from the
+different scales and variance approximations used in
+the calculations.
+
+The choice of method should be consistent with the
+statistical analysis planned for the study, rather than
+based solely on the resulting sample size.
+
+
+## Example 4: Comparison with the conventional approach
+
+To illustrate the difference between the joint sample size
+calculation and the conventional approach, `DxPower`
+provides the function `ss.copr.conv()`.
+
+The conventional approach determines the required sample
+size separately for sensitivity and specificity.
+
+The calculation consists of three steps:
+
+1. Determine the required number of diseased and
+   non-diseased individuals for each endpoint using
+   a prespecified endpoint-specific power.
+
+2. Convert each subgroup sample size into a total
+   sample size using the assumed disease prevalence.
+
+3. Select the larger of the two total sample sizes.
+
+By default, `ss.copr.conv()` distributes the
+allowed type II error equally between the two
+endpoints:
+
+$$
+\mathrm{Power}_{\mathrm{endpoint}}
+= 1 - \frac{1-\mathrm{Power}_{\mathrm{target}}}{2}.
+$$
+
+For a target overall power of 80%, this corresponds
+to a power of 90% for each endpoint. Under independence, two endpoint-specific powers
+of 90% yield an overall power of 81%.
+
+The actual overall power may be substantially
+higher when one endpoint requires a larger
+sample size than the other.
+
+Using the same planning assumptions as in Example 1,
+the conventional sample size can be calculated as follows:
+
+```{r single-conventional}
+ss_conv <- ss.copr.conv(
+  power = 0.80,
+  prev = 0.50,
+  se.e = 0.85,
+  se.min = 0.70,
+  sp.e = 0.85,
+  sp.min = 0.65
+)
+
+ss_conv
+```
+
+For an assumed disease prevalence of
+`r 100 * ss_conv$prev`%, achieving
+`r 100 * ss_conv$power_endpoint`% power for sensitivity
+requires a total sample size of
+`r ss_conv$N_se_required` participants, whereas achieving
+the same power for specificity requires
+`r ss_conv$N_sp_required` participants. The larger of the two is selected, resulting in a final
+total sample size of `r ss_conv$n` participants, with
+`r ss_conv$n_dis` expected diseased and
+`r ss_conv$n_nondis` expected non-diseased participants.
+
+In this example, the total sample size is driven by
+the sensitivity requirement, and more
+non-diseased participants are expected than are needed
+to achieve 90% power for specificity.
+
+The achieved power is
+`r sprintf("%.2f", 100 * ss_conv$power_se)`% for sensitivity
+(with `r ss_conv$n_dis` expected diseased participants) and
+`r sprintf("%.2f", 100 * ss_conv$power_sp)`% for specificity
+(with `r ss_conv$n_nondis` expected non-diseased participants instead
+of the required `r ss_conv$N_sp_required * (1 - ss_conv$prev)`,
+i.e. `r ss_conv$N_sp_required` × `r 1 - ss_conv$prev`).
+The resulting overall power is
+`r sprintf("%.2f", 100 * ss_conv$power)`%, substantially
+exceeding the target overall power of
+`r 100 * ss_conv$target_power`%.
+
+Depending on the assumed disease prevalence and other
+planning assumptions, either sensitivity or specificity
+may drive the total sample size.
+
+The conventional and joint approaches can now be
+compared using the same study assumptions.
+
+```{r single-conventional-comparison}
+data.frame(
+  Method = c("Joint", "Conventional"),
+  N = c(ss_joint$n, ss_conv$n),
+  Power_Se = c(ss_joint$power_se,
+               ss_conv$power_se),
+  Power_Sp = c(ss_joint$power_sp,
+               ss_conv$power_sp),
+  Overall_power = c(ss_joint$power,
+                    ss_conv$power)
+)
+```
+
+The joint approach targets the desired overall power
+directly, whereas the conventional approach requires
+each endpoint to achieve a prespecified power. The conventional approach may therefore require
+more participants than necessary to achieve at least the
+target overall power.
+
+## Example 5: Sample size for different prevalence
+
+At the planning stage, the disease prevalence is unknown.
+The required sample size is therefore determined based on
+an assumed disease prevalence.
+
+A sensitivity analysis can be performed by varying the
+assumed disease prevalence while keeping all other planning
+assumptions fixed. This allows us to investigate how the
+required total sample size changes with disease prevalence.
+
+```{r joint-prev-ss}
+prev_values <- seq(0.35, 0.70, by = 0.01)
+
+sample_sizes <- sapply(prev_values, function(prev) {
+  power.copr.test(
+    power = 0.80,
+    prev = prev,
+    se.e = 0.85,
+    se.min = 0.70,
+    sp.e = 0.85,
+    sp.min = 0.65
+  )$n
+})
+
+```
+
+```{r joint-prev-plot, fig.width=6, fig.height=4}
+plot(
+  prev_values * 100,
+  sample_sizes,
+  type = "l",
+  lwd = 2,
+  xlab = "Assumed disease prevalence (%)",
+  ylab = "Required total sample size",
+  main = "Sample size for 80% overall power"
+)
+```
+
+The required total sample size depends on the assumed
+disease prevalence. At low disease prevalences, fewer
+diseased participants are available to evaluate sensitivity.
+At high disease prevalences, fewer non-diseased participants
+are available to evaluate specificity.
+
+This sensitivity analysis can help assess the impact of
+uncertainty in disease prevalence on sample size planning.
+
+## Example 6: Evaluating empirical power
+
+The previous calculations rely on large-sample
+normal approximations.
+
+The function `power.copr.emp()` provides a
+Monte Carlo estimate of power by repeatedly
+simulating diagnostic test results under the
+specified study assumptions.
+
+Unlike `power.copr.test()`, this function requires
+integer numbers of diseased and non-diseased
+individuals rather than a total sample size
+and disease prevalence.
+
+We use the sample size obtained from the joint
+approach in Example 1.
+
+```{r single-empirical}
+n_dis <- round(ss_joint$n * ss_joint$prev)
+n_nondis <- ss_joint$n - n_dis
+
+set.seed(123)
+
+pwr_emp <- power.copr.emp(
+  n_dis = n_dis,
+  n_nondis = n_nondis,
+  se.e = 0.85,
+  se.min = 0.70,
+  sp.e = 0.85,
+  sp.min = 0.65,
+  n_sim = 10000
+)
+
+pwr_emp
+```
+
+The function returns three quantities:
+
+- `overall`: proportion of simulated studies in
+  which both null hypotheses are rejected.
+- `se`: proportion in which the sensitivity
+  null hypothesis is rejected.
+- `sp`: proportion in which the specificity
+  null hypothesis is rejected.
+
+The empirical power can be compared with the
+power obtained using the normal approximation.
+
+```{r single-empirical-comparison}
+data.frame(
+  Endpoint = c("Sensitivity", "Specificity",
+               "Overall"),
+  Asymptotic = c(ss_joint$power_se,
+                 ss_joint$power_sp,
+                 ss_joint$power),
+  Empirical = unname(
+    pwr_emp[c("se", "sp", "overall")]
+  )
+)
+```
+
+Differences may arise from the normal approximation,
+the integer subgroup sizes, the discreteness of
+the binomial distribution, and Monte Carlo variability.
+
+Increasing `n_sim` reduces Monte Carlo variability.
+Using `set.seed()` ensures reproducibility.
+
+The simulation assumes fixed numbers of diseased
+and non-diseased individuals and does not simulate
+random variation in disease prevalence.
+
+# Statistical framework {#statistical-framework}
+
+`DxPower` considers confirmatory diagnostic accuracy
+studies in which the diagnostic test provides a binary
+result (positive or negative). The disease status
+of each participant is determined using a reference
+standard.
+
+> **Remark: Diagnostic cut-off**
+>
+> For continuous diagnostic markers, the diagnostic cut-off
+> used to classify individuals as test-positive or
+> test-negative is assumed to have been established prior
+> to the confirmatory study. The objective is therefore to
+> confirm the diagnostic performance of the test at a
+> prespecified cut-off.
+
+## Sensitivity and Specificity
+
+Diagnostic performance is evaluated using
+two co-primary endpoints:
+
+- **Sensitivity:** the probability of a positive test
+  result among diseased individuals.
+- **Specificity:** the probability of a negative test
+  result among non-diseased individuals.
+  
+The diagnostic test results can be summarised in a
+classification table:
+
+|          | Diseased           | Non-diseased |
+|----------|--------------------|--------------|
+| **Test Positive** | True positive ($\small TP$) | False positive ($\small FP$) |
+|**Test Negative** | False negative ($\small FN$)| True negative ($\small TN$) |
+| Total    | $\small{n_D = TP + FN}$  | $\small{n_{ND} = TN + FP}$ |
+
+
+Sensitivity and specificity are estimated as:
+
+$$
+\widehat{\mathrm{Se}} =  \frac{TP}{n_D} = \frac{TP}{TP+FN},
+\qquad
+\widehat{\mathrm{Sp}} = \frac{TN}{n_{ND}} = \frac{TN}{TN+FP}.
+$$
+
+
+## Co-primary endpoints and intersection-union testing
+
+When sensitivity and specificity are considered
+co-primary endpoints, both endpoints must meet
+their respective statistical
+success criteria for the study to be considered successful.
+
+Let $H_{0,\mathrm{Se}}$ and $H_{0,\mathrm{Sp}}$
+denote the endpoint-specific null hypotheses and
+$H_{1,\mathrm{Se}}$ and $H_{1,\mathrm{Sp}}$ the
+corresponding alternative hypotheses.
+
+The global null and alternative hypotheses are
+defined as:
+
+$$
+H_{0,\mathrm{Global}} =
+H_{0,\mathrm{Se}} \cup H_{0,\mathrm{Sp}},
+$$
+
+$$
+H_{1,\mathrm{Global}} =
+H_{1,\mathrm{Se}} \cap H_{1,\mathrm{Sp}}.
+$$
+
+The global null hypothesis is rejected only if both
+endpoint-specific null hypotheses are rejected.
+This follows an intersection--union testing (IUT)
+framework.
+
+No multiplicity adjustment is required for the joint
+claim, provided that each endpoint-specific test
+controls the Type I error rate at level $\alpha$.
+However, the requirement to reject both null hypotheses
+has implications for overall power and must therefore
+be accounted for in sample size planning
+[@ema2009; @fda2022].
+
+
+## Overall power and disease prevalence 
+
+Overall power is the probability of rejecting both
+endpoint-specific null hypotheses under the specified
+alternative hypotheses.
+
+Sensitivity and specificity are evaluated in separate
+subpopulations of diseased and non-diseased individuals,
+respectively.
+
+Assuming independence of the endpoint-specific tests, overall power is
+the product of the endpoint-specific powers
+[@stark2020; @stark2022]:
+
+$$
+\mathrm{Power}_{\mathrm{overall}} =
+\mathrm{Power}_{\mathrm{Se}} \times
+\mathrm{Power}_{\mathrm{Sp}}.
+$$
+
+Equivalently, in terms of Type II error probabilities:
+
+$$
+1-\beta_{\mathrm{overall}} =
+(1-\beta_{\mathrm{Se}})
+(1-\beta_{\mathrm{Sp}}).
+$$
+
+The power of the sensitivity test depends on the
+number of diseased participants ($n_D$), whereas
+the power of the specificity test depends on the
+number of non-diseased participants ($n_{ND}$).
+
+In a confirmatory diagnostic accuracy study in which
+disease status is unknown at enrolment, the subgroup
+sizes are not fixed in advance. For a total sample
+size $N$ and an assumed disease prevalence $\pi$,
+the expected subgroup sizes are:
+
+$$
+E(n_D) = N\pi,
+\qquad
+E(n_{ND}) = N(1-\pi).
+$$
+
+For the asymptotic approach implemented in this package, the endpoint-specific
+powers are calculated using these expected subgroup
+sizes. Overall power is therefore approximated as:
+
+$$
+\mathrm{Power}_{\mathrm{overall}}(N,\pi)
+\approx
+\mathrm{Power}_{\mathrm{Se}}(N\pi)
+\times
+\mathrm{Power}_{\mathrm{Sp}}(N(1-\pi)).
+$$
+
+This approximation does not account for random
+variation in the subgroup sizes. For the same total sample size, different
+disease prevalences may result in different
+endpoint-specific powers and, consequently,
+different overall power.
+
+## Sample size determination
+
+In the conventional three-step approach to sample
+size calculation described by @stark2020, the required
+numbers of diseased and non-diseased participants are
+calculated separately based on prespecified
+endpoint-specific powers. Disease prevalence is then
+used to calculate the corresponding total sample size
+for each endpoint, and the larger of the two is selected.
+Depending on disease prevalence, one endpoint may
+drive the total sample size, while the other achieves
+a higher power than initially specified. This may lead to an
+overpowered study, particularly at low or high
+disease prevalence (see Example 4).
+
+
+To avoid unnecessarily large sample sizes,
+[@stark2020] proposed an optimal
+sample size calculation based on the target
+overall power. Following this methodological framework, this package
+allows the endpoint-specific powers to differ
+depending on disease prevalence and the other
+planning assumptions.
+
+For a given disease prevalence $\pi$ (and other study assumption), the objective
+is to identify the smallest integer total sample size
+$N$ for which the calculated overall power achieves the target overall power
+$1-\beta_{\mathrm{target}}$:
+
+$$
+N^* = \min \left\{
+N \in \mathbb{N} :
+\mathrm{Power}_{\mathrm{overall}}(N,\pi)
+\geq 1-\beta_{\mathrm{target}}
+\right\}.
+$$
+
+For the asymptotic approach, rather than solving
+the balancing equation proposed by @stark2020,
+the required sample size is determined directly
+using a bisection search. This procedure assumes
+that the calculated overall power is non-decreasing
+with sample size.
+
+
+# References

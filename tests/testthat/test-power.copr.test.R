@@ -27,3 +27,20 @@ test_that("exactly one of N and power must be NULL", {
   expect_error(do.call(power.copr.test, c(list(N = 100, power = 0.8), args)),
                "exactly one")
 })
+
+test_that("single-test power reproduces Stark & Zapf (2020) Table 1", {
+  prev   <- c(.10, .20, .40, .47, .50, .60)
+  N      <- c(3870, 1940, 1185, 1165, 1178, 1325)
+  pw_se  <- c(.801, .802, .878, .923, .939, .984)
+  pw_sp  <- c(1, .998, .912, .869, .852, .813)
+
+  for (i in seq_along(prev)) {
+    r <- power.copr.test(N = N[i], prev = prev[i],
+                         se.e = .81, se.min = .75,
+                         sp.e = .66, sp.min = .60,
+                         alpha = 0.025, ci_method = "wald")
+    expect_equal(r$power_se, pw_se[i], tolerance = 0.002)
+    expect_equal(r$power_sp, pw_sp[i], tolerance = 0.002)
+  }
+
+})

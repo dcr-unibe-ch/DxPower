@@ -5,3 +5,8 @@
 ^LICENSE\.md$
 ^README\.Rmd$
 ^scripts$
+^Presentation$
+^docs$
+^doc$
+^Meta$
+^_pkgdown\.yml$
