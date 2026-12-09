@@ -8,6 +8,15 @@
 \description{
 This package provides functions for power analysis in diagnostic studies.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://dcr-unibe-ch.github.io/DxPower/}
+  \item \url{https://github.com/dcr-unibe-ch/DxPower}
+  \item Report bugs at \url{https://github.com/dcr-unibe-ch/DxPower/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Maia Muresan \email{iulia-maia.muresan@unibe.ch}
 
