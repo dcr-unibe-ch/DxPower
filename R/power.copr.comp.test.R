@@ -258,6 +258,16 @@ power.copr.comp.test <- function(N = NULL,
     warning("delta.se is ignored because type.se = \"sup\".")
   if (type.sp == "sup" && delta.sp != 0)
     warning("delta.sp is ignored because type.sp = \"sup\".")
+  
+  # negative margins are not allowed
+  if (delta.se < 0 || delta.sp < 0)
+    stop("delta.se and delta.sp must be non-negative.")
+
+  # a margin without type = "ni" is ignored
+  if (type.se == "sup" && delta.se != 0)
+    warning("delta.se is ignored because type.se = \"sup\".")
+  if (type.sp == "sup" && delta.sp != 0)
+    warning("delta.sp is ignored because type.sp = \"sup\".")
 
   if (exact) {
     if (design == "paired")
