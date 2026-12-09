@@ -65,7 +65,7 @@ evaluation for confirmatory diagnostic accuracy studies with:
   or logit) for single-test designs, Wald-type methods for unpaired
   comparisons, and Miettinen-based and Liu score methods for paired
   comparisons. Exact binomial power calculations are also available for
-  single-test designs and for unpaired comparisons only.
+  single-test designs and for unpaired comparisons only (experimental).
 
 Extensions to continuous endpoints and more general co-primary
 objectives are planned.
@@ -126,7 +126,7 @@ res
 #> NOTE: n is the total sample size.
 ```
 
-### Single- test deisgn: Achieved power for fixed sample size
+### Single-test design: Achieved power for fixed sample size
 
 ``` r
 
@@ -163,6 +163,12 @@ pow
 ### Comparative Design: Required Sample Size
 
 ``` r
+# Check feasible discordance bounds for both endpoints
+paired_bounds(se.c = 0.75, se.e = 0.85, sp.c = 0.65, sp.e = 0.75)
+#>      endpoint psi.min psi.max rho.min   rho.max
+#> 1 sensitivity     0.1   0.325       0 0.7276069
+#> 2 specificity     0.1   0.425       0 0.7867958
+
 power.copr.comp.test(
   power = 0.80,       # Target overall study power
   prev = 0.60,        # Assumed disease prevalence
@@ -171,10 +177,10 @@ power.copr.comp.test(
   se.e = 0.85,        # Expected sensitivity of the experimental test
   sp.c = 0.65,        # Expected specificity of the comparator test
   sp.e = 0.75,        # Expected specificity of the experimental test
-  alpha = 0.025       # One-sided significance level
+  alpha = 0.025,      # One-sided significance level
+  psi.d  = 0.10,      # minimum discordance among diseased participants (default)
+  psi.nd = 0.10       # minimum discordance among non-diseased participants (default)
 )
-#> psi.d and rho.d not given: using the lower bound of Stark et al. (2022), psi.d = |p1 - p2| = 0.1. This is the smallest possible discordance and gives the smallest sample size. Larger discordance needs more subjects.
-#> psi.nd and rho.nd not given: using the lower bound of Stark et al. (2022), psi.nd = |p1 - p2| = 0.1. This is the smallest possible discordance and gives the smallest sample size. Larger discordance needs more subjects.
 #> 
 #>      Comparative paired design (sample size calculation)
 #>            Score normal approximation (Miettinen) 
