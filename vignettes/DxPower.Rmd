@@ -27,7 +27,7 @@ This vignette illustrates how to perform and interpret
 sample size and power calculations for single-test
 diagnostic accuracy studies. Further details on the
 underlying statistical methodology are provided at the end. Comparative designs are described in a separate
-vignette, *Comparative Diagnostic Accuracy Studies*.
+`vignette("comparative_design")`.
 
 Load the package into your R session:
 
@@ -563,8 +563,8 @@ the product of the endpoint-specific powers
 [@stark2020; @stark2022]:
 
 $$
-\mathrm{Power}{\mathrm{overall}} =
-\mathrm{Power}{\mathrm{Se}} \times
+\mathrm{Power}_{\mathrm{overall}} =
+\mathrm{Power}_{\mathrm{Se}} \times
 \mathrm{Power}_{\mathrm{Sp}}.
 $$
 
