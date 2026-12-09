@@ -2,7 +2,7 @@
 
 *extensive documentation
 *unpaired results now optionally state that n is per arm
-
+*Added tests reproducing conventional sample-size and power results from Table 1 of Stark and Zapf (2020).
 
 # DxPower 0.2.0
 

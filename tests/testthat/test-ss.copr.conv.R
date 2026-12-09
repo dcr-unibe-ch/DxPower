@@ -46,3 +46,28 @@ test_that("invalid power_endpoint is rejected", {
     expect_gte(1 - (1 - p) / 2, sqrt(p))
   }
 })
+
+
+test_that("Conventional sample sizes reproduce Stark and Zapf (2020)", {
+  conventional <- ss.copr.conv(
+    power = 0.80,
+    prev = 0.30,
+    se.e = 0.81,
+    se.min = 0.75,
+    sp.e = 0.66,
+    sp.min = 0.60,
+    alpha = 0.05,
+    alternative = "two.sided"
+  )
+
+  # Published endpoint-specific sample sizes
+  expect_equal(
+    round(conventional$N_se_required * 0.30),
+    508
+  )
+
+  expect_equal(
+    round(conventional$N_sp_required * 0.70),
+    683
+  )
+})
