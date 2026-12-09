@@ -103,7 +103,7 @@ res <- power.copr.test(
 res
 ```
 
-### Single- test deisgn: Achieved power for fixed sample size
+### Single-test design: Achieved power for fixed sample size
 
 ```{r}
 
@@ -123,6 +123,13 @@ pow
 ### Comparative Design: Required Sample Size
 
 ```{r}
+# Check feasible discordance bounds for both endpoints
+# Sensitivity: diseased participants
+paired_bounds(p1 = 0.75, p2 = 0.85)
+
+# Specificity: non-diseased participants
+paired_bounds(p1 = 0.65, p2 = 0.75)
+
 power.copr.comp.test(
   power = 0.80,       # Target overall study power
   prev = 0.60,        # Assumed disease prevalence
@@ -131,7 +138,9 @@ power.copr.comp.test(
   se.e = 0.85,        # Expected sensitivity of the experimental test
   sp.c = 0.65,        # Expected specificity of the comparator test
   sp.e = 0.75,        # Expected specificity of the experimental test
-  alpha = 0.025       # One-sided significance level
+  alpha = 0.025,      # One-sided significance level
+  psi.d  = 0.10,      # minimum discordance among diseased participants (default)
+  psi.nd = 0.10       # minimum discordance among non-diseased participants (default)
 )
 ```
 

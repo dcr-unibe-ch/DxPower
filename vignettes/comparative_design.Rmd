@@ -41,7 +41,7 @@ Two comparative designs are supported:
 
 The general statistical framework for co-primary
 endpoints, overall power and sample size determination
-is described in the [Vignette](DxPower.Rmd). Additional
+is described in the `vignette("DxPower")`. Additional
 design-specific planning assumptions are described
 in the following sections.
 
@@ -80,8 +80,7 @@ standard.
 
 ## Superiority
 
-The objective is to demonstrate that the experimental
-test performs better than the comparator test. The global null and latentaive hypothsis rea teh follwing
+The objective is to demonstrate that the experimental test performs better than the comparator test. The global null and alternative hypotheses are the following:
 
 $$
 H_{0,\mathrm{Global}}:
@@ -112,14 +111,14 @@ $$
 H_{0,\mathrm{Global}}:
 H_{0,\mathrm{Se}}:{d_{\mathrm{Se}}\leq-\Delta_{\mathrm{Se}}}
 \cup
-H_{0,\mathrm{Sp}}:{d_{\mathrm{Sp}}\leq-\Delta_{\mathrm{Se}}}
+H_{0,\mathrm{Sp}}:{d_{\mathrm{Sp}}\leq-\Delta_{\mathrm{Sp}}}
 $$
 
 $$
 H_{1,\mathrm{Global}}:
 H_{1,\mathrm{Se}}:{d_{\mathrm{Se}}>-\Delta_{\mathrm{Se}}}
-\cup
-H_{1,\mathrm{Sp}}:{d_{\mathrm{Sp}}>-\Delta_{\mathrm{Se}}}
+\cap
+H_{1,\mathrm{Sp}}:{d_{\mathrm{Sp}}>-\Delta_{\mathrm{Sp}}}
 $$
 
 For example, a non-inferiority margin of 0.05
@@ -140,14 +139,14 @@ $$
 H_{0,\mathrm{Global}}:
 H_{0,\mathrm{Se}}:{d_{\mathrm{Se}}\leq 0}
 \cup
-H_{0,\mathrm{Sp}}:{d_{\mathrm{Sp}}\leq -\Delta_{\mathrm{Se}}},
+H_{0,\mathrm{Sp}}:{d_{\mathrm{Sp}}\leq -\Delta_{\mathrm{Sp}}},
 $$
 
 $$
 H_{1,\mathrm{Global}}:
 H_{1,\mathrm{Se}}:{d_{\mathrm{Se}}>0}
 \cap
-H_{1,\mathrm{Sp}}:{d_{\mathrm{Sp}}>-\Delta_{\mathrm{Se}}}.
+H_{1,\mathrm{Sp}}:{d_{\mathrm{Sp}}>-\Delta_{\mathrm{Sp}}}.
 $$
 
 In all cases, both endpoint-specific null hypotheses
@@ -222,7 +221,7 @@ $$
 $$
 
 where $p_E$ and $p_C$ represent either the sensitivity
-or specificity ofthe experimental and comparator tests. This range corresponds to non-negative correlations
+or specificity of the experimental and comparator tests. This range corresponds to non-negative correlations
 between the two test results.
 
 
@@ -233,10 +232,10 @@ specificities. For example:
 
 ```{r paired-bounds}
 paired_bounds(
-  se.c = 0.81, # expected sensitivity for the comaprator
+  se.c = 0.81, # expected sensitivity for the comparator
   se.e = 0.90, # expected sensitivity for the experimental
-  sp.c = 0.66, # expectd specifity fro the compartors 
-  sp.e = 0.80  # expectd specifity fro the expeirknatl
+  sp.c = 0.66, # expected specificity for the comparator 
+  sp.e = 0.80  # expected specificity for the experimental
 )
 ```
 
@@ -251,7 +250,7 @@ the upper bound (`psi.max`) corresponds to a
 correlation of zero (`rho.min`).
 
 By default, if neither discordance nor correlation
-is specified in main function `power.copr.com.test` , it uses the lower bound:
+is specified in main function `power.copr.comp.test`, it uses the lower bound:
 $$
 \psi=|p_E-p_C|
 $$
@@ -429,19 +428,15 @@ psi_ranges <- paired_bounds(
   sp.e = 0.80
 )
 
-psi_ranges
-
 # Select 10 discordance probabilities over the supported range
 psi_dis_values <- seq(
   from = psi_ranges$psi.min[1],
   to = psi_ranges$psi.max[1],
   length.out = 10
 )
-psi_dis_values
 
 # Fix discordance among non-diseased participants at its minimum
 psi_ndis_fixed <- psi_ranges$psi.min[2]
-psi_ndis_fixed
 
 # Calculate the required sample size for each value
 sample_sizes <- sapply(psi_dis_values, function(psi) {
@@ -458,11 +453,6 @@ sample_sizes <- sapply(psi_dis_values, function(psi) {
   )$n
 })
 
-data.frame(
-  psi.d = psi_dis_values,
-  psi.nd = psi_ndis_fixed,
-  N = sample_sizes
-)
 ```
 The relationship between the assumed discordance
 probability and the required sample size can also
@@ -494,6 +484,25 @@ comparative diagnostic accuracy study.
 
 
 
+### Example 5: Determining the required sample size (non-inferiority)
+
+```{r paired-sample-size-non-inf}
+ss_paired_ni <- power.copr.comp.test(
+  power = 0.80,
+  prev = 0.47,
+  design = "paired",
+  se.c = 0.81,
+  se.e = 0.90,
+  sp.c = 0.66,
+  sp.e = 0.80, 
+  type.sp="ni", 
+  delta.sp = 0.05, 
+  psi.d=0.15,
+  psi.nd = 0.20
+)
+
+ss_paired_ni
+```
 
 
 
@@ -570,7 +579,7 @@ Overall power is calculated by specifying N instead
 of power.
 ```{r unpaired-power}
 pwr_unpaired <- power.copr.comp.test(
-  N=600, # number of participants per atm
+  N=300, # number of participants per arm
   prev = 0.60,
   design = "unpaired",
   se.c = 0.75,

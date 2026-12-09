@@ -248,7 +248,7 @@ power.copr.comp.test <- function(N = NULL,
   warn_alpha(alpha, alternative)
   check_num(delta.se, "delta.se", -1, 1)
   check_num(delta.sp, "delta.sp", -1, 1)
-  
+
   # negative margins are not allowed
   if (delta.se < 0 || delta.sp < 0)
     stop("delta.se and delta.sp must be non-negative.")
@@ -258,16 +258,7 @@ power.copr.comp.test <- function(N = NULL,
     warning("delta.se is ignored because type.se = \"sup\".")
   if (type.sp == "sup" && delta.sp != 0)
     warning("delta.sp is ignored because type.sp = \"sup\".")
-  
-  # negative margins are not allowed
-  if (delta.se < 0 || delta.sp < 0)
-    stop("delta.se and delta.sp must be non-negative.")
 
-  # a margin without type = "ni" is ignored
-  if (type.se == "sup" && delta.se != 0)
-    warning("delta.se is ignored because type.se = \"sup\".")
-  if (type.sp == "sup" && delta.sp != 0)
-    warning("delta.sp is ignored because type.sp = \"sup\".")
 
   if (exact) {
     if (design == "paired")
@@ -287,7 +278,7 @@ power.copr.comp.test <- function(N = NULL,
   if (design == "paired") {
     # the correlation is converted once, at the alternative; everything below
     # works with the discordance (default: lower Stark bound)
-    
+
     # non-inferiority needs an explicit dependence assumption
     if (type.se == "ni" && is.null(psi.d) && is.null(rho.d))
       stop("Non-inferiority needs psi.d or rho.d. See paired_bounds().")
