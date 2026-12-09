@@ -158,6 +158,19 @@ power_htest <- function(method, n, n_dis, n_nondis, prev, sig.level,
   structure(res, class = "power.htest")
 }
 
+# One-row data frame from a power.htest result
+#' @export
+#' @noRd
+as.data.frame.power.htest <- function(x, row.names = NULL, optional = FALSE, ...) {
+  out <- as.data.frame(
+    lapply(unclass(x), function(z) if (length(z) == 0) NA else z),
+    stringsAsFactors = FALSE
+  )
+  rownames(out) <- row.names
+  out
+}
+
+
 # "method" string of a power.htest: design, approximation, co-primary IUT.
 power_method <- function(design, approx, analysis = c("power", "samplesize")) {
   analysis <- match.arg(analysis)
