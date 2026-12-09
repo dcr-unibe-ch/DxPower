@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DxPower</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -108,7 +108,8 @@ tests and the reference standard.</td>
 </tbody>
 </table>
 <p>The general statistical framework for co-primary endpoints, overall
-power and sample size determination is described in the <a href="DxPower.Rmd">Vignette</a>. Additional design-specific planning
+power and sample size determination is described in the
+<code><a href="../articles/DxPower.html">vignette("DxPower")</a></code>. Additional design-specific planning
 assumptions are described in the following sections.</p>
 <p>Load the package into your R session:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
@@ -165,8 +166,8 @@ using the reference standard.</p>
 <h3 id="superiority">Superiority<a class="anchor" aria-label="anchor" href="#superiority"></a>
 </h3>
 <p>The objective is to demonstrate that the experimental test performs
-better than the comparator test. The global null and latentaive
-hypothsis rea teh follwing</p>
+better than the comparator test. The global null and alternative
+hypotheses are the following:</p>
 <p><span class="math display">\[
 H_{0,\mathrm{Global}}:
 H_{0,\mathrm{Se}}:{d_{\mathrm{Se}}\leq 0}
@@ -194,13 +195,13 @@ respectively.</p>
 H_{0,\mathrm{Global}}:
 H_{0,\mathrm{Se}}:{d_{\mathrm{Se}}\leq-\Delta_{\mathrm{Se}}}
 \cup
-H_{0,\mathrm{Sp}}:{d_{\mathrm{Sp}}\leq-\Delta_{\mathrm{Se}}}
+H_{0,\mathrm{Sp}}:{d_{\mathrm{Sp}}\leq-\Delta_{\mathrm{Sp}}}
 \]</span></p>
 <p><span class="math display">\[
 H_{1,\mathrm{Global}}:
 H_{1,\mathrm{Se}}:{d_{\mathrm{Se}}&gt;-\Delta_{\mathrm{Se}}}
-\cup
-H_{1,\mathrm{Sp}}:{d_{\mathrm{Sp}}&gt;-\Delta_{\mathrm{Se}}}
+\cap
+H_{1,\mathrm{Sp}}:{d_{\mathrm{Sp}}&gt;-\Delta_{\mathrm{Sp}}}
 \]</span></p>
 <p>For example, a non-inferiority margin of 0.05 represents a maximum
 clinically acceptable loss of 5 percentage points.</p>
@@ -216,13 +217,13 @@ in sensitivity and non-inferiority in specificity.</p>
 H_{0,\mathrm{Global}}:
 H_{0,\mathrm{Se}}:{d_{\mathrm{Se}}\leq 0}
 \cup
-H_{0,\mathrm{Sp}}:{d_{\mathrm{Sp}}\leq -\Delta_{\mathrm{Se}}},
+H_{0,\mathrm{Sp}}:{d_{\mathrm{Sp}}\leq -\Delta_{\mathrm{Sp}}},
 \]</span></p>
 <p><span class="math display">\[
 H_{1,\mathrm{Global}}:
 H_{1,\mathrm{Se}}:{d_{\mathrm{Se}}&gt;0}
 \cap
-H_{1,\mathrm{Sp}}:{d_{\mathrm{Sp}}&gt;-\Delta_{\mathrm{Se}}}.
+H_{1,\mathrm{Sp}}:{d_{\mathrm{Sp}}&gt;-\Delta_{\mathrm{Sp}}}.
 \]</span></p>
 <p>In all cases, both endpoint-specific null hypotheses must be rejected
 for the study to be considered successful, following the
@@ -294,7 +295,7 @@ specificities and disease prevalence.</p>
 |p_E-p_C|\leq\psi\leq p_E+p_C-2p_Ep_C,
 \]</span></p>
 <p>where <span class="math inline">\(p_E\)</span> and <span class="math inline">\(p_C\)</span> represent either the sensitivity or
-specificity ofthe experimental and comparator tests. This range
+specificity of the experimental and comparator tests. This range
 corresponds to non-negative correlations between the two test
 results.</p>
 <p>The function <code><a href="../reference/paired_bounds.html">paired_bounds()</a></code> allows users to determine
@@ -302,10 +303,10 @@ the supported ranges of discordance probabilities and correlations based
 on the assumed sensitivities and specificities. For example:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/paired_bounds.html">paired_bounds</a></span><span class="op">(</span></span>
-<span>  se.c <span class="op">=</span> <span class="fl">0.81</span>, <span class="co"># expected sensitivity for the comaprator</span></span>
-<span>  se.e <span class="op">=</span> <span class="fl">0.90</span>, <span class="co"># expected senistivity for the experimental</span></span>
-<span>  sp.c <span class="op">=</span> <span class="fl">0.66</span>, <span class="co"># expectd specifity fro the compartors </span></span>
-<span>  sp.e <span class="op">=</span> <span class="fl">0.80</span>  <span class="co"># expectd specifity fro the expeirknatl</span></span>
+<span>  se.c <span class="op">=</span> <span class="fl">0.81</span>, <span class="co"># expected sensitivity for the comparator</span></span>
+<span>  se.e <span class="op">=</span> <span class="fl">0.90</span>, <span class="co"># expected sensitivity for the experimental</span></span>
+<span>  sp.c <span class="op">=</span> <span class="fl">0.66</span>, <span class="co"># expected specificity for the comparator </span></span>
+<span>  sp.e <span class="op">=</span> <span class="fl">0.80</span>  <span class="co"># expected specificity for the experimental</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;      endpoint psi.min psi.max rho.min   rho.max</span></span>
 <span><span class="co">#&gt; 1 sensitivity    0.09   0.252       0 0.6882472</span></span>
@@ -318,7 +319,7 @@ supported correlation (<code>rho.max</code>), whereas the upper bound
 (<code>psi.max</code>) corresponds to a correlation of zero
 (<code>rho.min</code>).</p>
 <p>By default, if neither discordance nor correlation is specified in
-main function <code>power.copr.com.test</code> , it uses the lower
+main function <code>power.copr.comp.test</code>, it uses the lower
 bound: <span class="math display">\[
 \psi=|p_E-p_C|
 \]</span> <span class="math display">\[
@@ -551,24 +552,15 @@ value.</p>
 <span>  sp.e <span class="op">=</span> <span class="fl">0.80</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">psi_ranges</span></span>
-<span><span class="co">#&gt;      endpoint psi.min psi.max rho.min   rho.max</span></span>
-<span><span class="co">#&gt; 1 sensitivity    0.09   0.252       0 0.6882472</span></span>
-<span><span class="co">#&gt; 2 specificity    0.14   0.404       0 0.6966305</span></span>
-<span></span>
 <span><span class="co"># Select 10 discordance probabilities over the supported range</span></span>
 <span><span class="va">psi_dis_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span></span>
 <span>  from <span class="op">=</span> <span class="va">psi_ranges</span><span class="op">$</span><span class="va">psi.min</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>,</span>
 <span>  to <span class="op">=</span> <span class="va">psi_ranges</span><span class="op">$</span><span class="va">psi.max</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>,</span>
 <span>  length.out <span class="op">=</span> <span class="fl">10</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">psi_dis_values</span></span>
-<span><span class="co">#&gt;  [1] 0.090 0.108 0.126 0.144 0.162 0.180 0.198 0.216 0.234 0.252</span></span>
 <span></span>
 <span><span class="co"># Fix discordance among non-diseased participants at its minimum</span></span>
 <span><span class="va">psi_ndis_fixed</span> <span class="op">&lt;-</span> <span class="va">psi_ranges</span><span class="op">$</span><span class="va">psi.min</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span></span>
-<span><span class="va">psi_ndis_fixed</span></span>
-<span><span class="co">#&gt; [1] 0.14</span></span>
 <span></span>
 <span><span class="co"># Calculate the required sample size for each value</span></span>
 <span><span class="va">sample_sizes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">psi_dis_values</span>, <span class="kw">function</span><span class="op">(</span><span class="va">psi</span><span class="op">)</span> <span class="op">{</span></span>
@@ -583,24 +575,7 @@ value.</p>
 <span>    psi.d <span class="op">=</span> <span class="va">psi</span>,</span>
 <span>    psi.nd <span class="op">=</span> <span class="va">psi_ndis_fixed</span></span>
 <span>  <span class="op">)</span><span class="op">$</span><span class="va">n</span></span>
-<span><span class="op">}</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  psi.d <span class="op">=</span> <span class="va">psi_dis_values</span>,</span>
-<span>  psi.nd <span class="op">=</span> <span class="va">psi_ndis_fixed</span>,</span>
-<span>  N <span class="op">=</span> <span class="va">sample_sizes</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt;    psi.d psi.nd   N</span></span>
-<span><span class="co">#&gt; 1  0.090   0.14 133</span></span>
-<span><span class="co">#&gt; 2  0.108   0.14 182</span></span>
-<span><span class="co">#&gt; 3  0.126   0.14 226</span></span>
-<span><span class="co">#&gt; 4  0.144   0.14 268</span></span>
-<span><span class="co">#&gt; 5  0.162   0.14 309</span></span>
-<span><span class="co">#&gt; 6  0.180   0.14 349</span></span>
-<span><span class="co">#&gt; 7  0.198   0.14 388</span></span>
-<span><span class="co">#&gt; 8  0.216   0.14 427</span></span>
-<span><span class="co">#&gt; 9  0.234   0.14 465</span></span>
-<span><span class="co">#&gt; 10 0.252   0.14 504</span></span></code></pre></div>
+<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
 <p>The relationship between the assumed discordance probability and the
 required sample size can also be visualized:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
@@ -623,6 +598,47 @@ probability among non-diseased participants.</p>
 probabilities represent an optimistic planning assumption and why
 different plausible values should be considered when planning a paired
 comparative diagnostic accuracy study.</p>
+</div>
+<div class="section level4">
+<h4 id="example-5-determining-the-required-sample-size-non-inferiority">Example 5: Determining the required sample size
+(non-inferiority)<a class="anchor" aria-label="anchor" href="#example-5-determining-the-required-sample-size-non-inferiority"></a>
+</h4>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ss_paired_ni</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/power.copr.comp.test.html">power.copr.comp.test</a></span><span class="op">(</span></span>
+<span>  power <span class="op">=</span> <span class="fl">0.80</span>,</span>
+<span>  prev <span class="op">=</span> <span class="fl">0.47</span>,</span>
+<span>  design <span class="op">=</span> <span class="st">"paired"</span>,</span>
+<span>  se.c <span class="op">=</span> <span class="fl">0.81</span>,</span>
+<span>  se.e <span class="op">=</span> <span class="fl">0.90</span>,</span>
+<span>  sp.c <span class="op">=</span> <span class="fl">0.66</span>,</span>
+<span>  sp.e <span class="op">=</span> <span class="fl">0.80</span>, </span>
+<span>  type.sp<span class="op">=</span><span class="st">"ni"</span>, </span>
+<span>  delta.sp <span class="op">=</span> <span class="fl">0.05</span>, </span>
+<span>  psi.d<span class="op">=</span><span class="fl">0.15</span>,</span>
+<span>  psi.nd <span class="op">=</span> <span class="fl">0.20</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ss_paired_ni</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;      Comparative paired design (sample size calculation)</span></span>
+<span><span class="co">#&gt;      Score normal approximation (Miettinen / Liu score) </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt;               n = 282</span></span>
+<span><span class="co">#&gt;           n_dis = 132.54</span></span>
+<span><span class="co">#&gt;        n_nondis = 149.46</span></span>
+<span><span class="co">#&gt;            prev = 0.47</span></span>
+<span><span class="co">#&gt;       sig.level = 0.025</span></span>
+<span><span class="co">#&gt;     alternative = one.sided</span></span>
+<span><span class="co">#&gt;           power = 0.8005172</span></span>
+<span><span class="co">#&gt;        power_se = 0.8009649</span></span>
+<span><span class="co">#&gt;        power_sp = 0.9994411</span></span>
+<span><span class="co">#&gt;    target_power = 0.8</span></span>
+<span><span class="co">#&gt;         type.se = sup</span></span>
+<span><span class="co">#&gt;         type.sp = ni</span></span>
+<span><span class="co">#&gt;           psi.d = 0.15</span></span>
+<span><span class="co">#&gt;          psi.nd = 0.2</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; NOTE: n is the total sample size.</span></span></code></pre></div>
 </div>
 </div>
 </div>
@@ -679,7 +695,7 @@ two groups in a 1:1 ratio.</p>
 </table>
 <p>The aim is to demonstrate superiority in both sensitivity and
 specificity with an overall power of 80%.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ss_unpaired</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/power.copr.comp.test.html">power.copr.comp.test</a></span><span class="op">(</span></span>
 <span>  power <span class="op">=</span> <span class="fl">0.80</span>,</span>
 <span>  prev <span class="op">=</span> <span class="fl">0.60</span>, </span>
@@ -724,9 +740,9 @@ size of 600 participants.</p>
 <p>The objective is to determine the overall power to demonstrate
 superiority in both sensitivity and specificity. Overall power is
 calculated by specifying N instead of power.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pwr_unpaired</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/power.copr.comp.test.html">power.copr.comp.test</a></span><span class="op">(</span></span>
-<span>  N<span class="op">=</span><span class="fl">600</span>, <span class="co"># number of participants per atm</span></span>
+<span>  N<span class="op">=</span><span class="fl">300</span>, <span class="co"># number of participants per arm</span></span>
 <span>  prev <span class="op">=</span> <span class="fl">0.60</span>,</span>
 <span>  design <span class="op">=</span> <span class="st">"unpaired"</span>,</span>
 <span>  se.c <span class="op">=</span> <span class="fl">0.75</span>,</span>
@@ -740,23 +756,23 @@ calculated by specifying N instead of power.</p>
 <span><span class="co">#&gt;      Comparative unpaired design (power calculation)</span></span>
 <span><span class="co">#&gt;                 Wald normal approximation </span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;               n = 600</span></span>
-<span><span class="co">#&gt;           n_dis = 360</span></span>
-<span><span class="co">#&gt;        n_nondis = 240</span></span>
+<span><span class="co">#&gt;               n = 300</span></span>
+<span><span class="co">#&gt;           n_dis = 180</span></span>
+<span><span class="co">#&gt;        n_nondis = 120</span></span>
 <span><span class="co">#&gt;            prev = 0.6</span></span>
 <span><span class="co">#&gt;       sig.level = 0.025</span></span>
 <span><span class="co">#&gt;     alternative = one.sided</span></span>
-<span><span class="co">#&gt;           power = 0.5694883</span></span>
-<span><span class="co">#&gt;        power_se = 0.892904</span></span>
-<span><span class="co">#&gt;        power_sp = 0.6377934</span></span>
+<span><span class="co">#&gt;           power = 0.2173053</span></span>
+<span><span class="co">#&gt;        power_se = 0.5994645</span></span>
+<span><span class="co">#&gt;        power_sp = 0.362499</span></span>
 <span><span class="co">#&gt;         type.se = sup</span></span>
 <span><span class="co">#&gt;         type.sp = sup</span></span>
 <span><span class="co">#&gt;        variance = null</span></span>
 <span><span class="co">#&gt;           exact = FALSE</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; NOTE: n is the sample size per arm (1:1 allocation).</span></span></code></pre></div>
-<p>For a sample size of 600 participants per arm, corresponding to a
-total of 1200 participants, the calculated overall power is 56.95%.</p>
+<p>For a sample size of 300 participants per arm, corresponding to a
+total of 600 participants, the calculated overall power is 21.73%.</p>
 </div>
 </div>
 </div>

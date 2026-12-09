@@ -1,8 +1,14 @@
 # Changelog
 
-## DxPower 0.1.0
+## DxPower 0.3.0
 
-- Initial dev version.
+*extensive documentation* unpaired results now optionally state that n
+is per arm \*Added tests reproducing conventional sample-size and power
+results from Table 1 of Stark and Zapf (2020).
+
+## DxPower 0.2.0
+
+Extensive overhaul if package functions
 
 ### Functions
 
@@ -42,3 +48,7 @@
 - Inputs are validated (probabilities, sample sizes, `n_sim`). A warning
   is given if the effective one-sided level is above 0.025.
 - Results are of class `power.htest`.
+
+## DxPower 0.1.0
+
+- Initial dev version.

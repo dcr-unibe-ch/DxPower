@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DxPower</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -75,7 +75,7 @@
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p><code>DxPower</code> in an R package for planning confirmatory
+<p><code>DxPower</code> is an R package for planning confirmatory
 diagnostic accuracy studies with binary co-primary endpoints
 (sensitivity and specificity). It provides tools for sample size
 determination and power evaluation under prespecified study
@@ -83,8 +83,8 @@ assumptions.</p>
 <p>This vignette illustrates how to perform and interpret sample size
 and power calculations for single-test diagnostic accuracy studies.
 Further details on the underlying statistical methodology are provided
-at the end. Comparative designs are described in a separate vignette,
-<em>Comparative Diagnostic Accuracy Studies</em>.</p>
+at the end. Comparative designs are described in a separate
+<code><a href="../articles/comparative_design.html">vignette("comparative_design")</a></code>.</p>
 <p>Load the package into your R session:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dcr-unibe-ch.github.io/DxPower/">DxPower</a></span><span class="op">)</span></span></code></pre></div>
@@ -286,23 +286,7 @@ desired overall power and leaving <code>N</code> unspecified.</p>
 <span><span class="co">#&gt;           exact = FALSE</span></span>
 <span><span class="co">#&gt;    target_power = 0.8</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; NOTE: n is the total sample size.</span></span>
-<span></span>
-<span><span class="co"># Accessing individual results</span></span>
-<span><span class="va">ss_joint</span><span class="op">$</span><span class="va">n</span> <span class="co"># Required total sample size</span></span>
-<span><span class="co">#&gt; [1] 134</span></span>
-<span><span class="va">ss_joint</span><span class="op">$</span><span class="va">n_dis</span> <span class="co"># Expected number of diseased individuals</span></span>
-<span><span class="co">#&gt; [1] 67</span></span>
-<span><span class="va">ss_joint</span><span class="op">$</span><span class="va">n_nondis</span>  <span class="co"># Expected number of non-diseased individuals</span></span>
-<span><span class="co">#&gt; [1] 67</span></span>
-<span><span class="va">ss_joint</span><span class="op">$</span><span class="va">power</span> <span class="co"># Achieved overall power</span></span>
-<span><span class="co">#&gt; [1] 0.8018057</span></span>
-<span><span class="va">ss_joint</span><span class="op">$</span><span class="va">power_se</span> <span class="co"># individual power for sensitivity</span></span>
-<span><span class="co">#&gt; [1] 0.8220385</span></span>
-<span><span class="va">ss_joint</span><span class="op">$</span><span class="va">power_sp</span> <span class="co"># individual power for specificity</span></span>
-<span><span class="co">#&gt; [1] 0.9753871</span></span>
-<span><span class="va">ss_joint</span><span class="op">$</span><span class="va">power_se</span><span class="op">*</span><span class="va">ss_joint</span><span class="op">$</span><span class="va">power_sp</span> <span class="co"># product of the endpoint-specific powers = overall power</span></span>
-<span><span class="co">#&gt; [1] 0.8018057</span></span></code></pre></div>
+<span><span class="co">#&gt; NOTE: n is the total sample size.</span></span></code></pre></div>
 <p>The function determines the smallest integer total sample size for
 which the calculated overall power reaches the desired target.</p>
 <p>Under these assumptions, and an assumed disease prevalence of 50%,
@@ -349,18 +333,7 @@ total sample size through the argument <code>N</code>.</p>
 <span><span class="co">#&gt;       ci_method = wald</span></span>
 <span><span class="co">#&gt;           exact = FALSE</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; NOTE: n is the total sample size.</span></span>
-<span></span>
-<span></span>
-<span><span class="co">#Accessing individual results</span></span>
-<span><span class="va">pwr_fixed</span><span class="op">$</span><span class="va">n</span></span>
-<span><span class="co">#&gt; [1] 122</span></span>
-<span><span class="va">pwr_fixed</span><span class="op">$</span><span class="va">power</span></span>
-<span><span class="co">#&gt; [1] 0.7473071</span></span>
-<span><span class="va">pwr_fixed</span><span class="op">$</span><span class="va">power_se</span></span>
-<span><span class="co">#&gt; [1] 0.7780389</span></span>
-<span><span class="va">pwr_fixed</span><span class="op">$</span><span class="va">power_sp</span></span>
-<span><span class="co">#&gt; [1] 0.960501</span></span></code></pre></div>
+<span><span class="co">#&gt; NOTE: n is the total sample size.</span></span></code></pre></div>
 <p>The function returns the power for each endpoint and the overall
 power achieved with 122 participants for the assumed prevalence of 50%.
 The calculated overall power is 74.73%, with endpoint-specific powers of
@@ -377,7 +350,7 @@ logit-transformed normal approximation by setting
 <code>ci_method = "logit"</code>. All other planning assumptions remain
 unchanged.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ss_logit</span> <span class="op">&lt;-</span> <span class="va">update</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/power.copr.test.html">power.copr.test</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">ss_logit</span> <span class="op">&lt;-</span>  <span class="fu"><a href="../reference/power.copr.test.html">power.copr.test</a></span><span class="op">(</span></span>
 <span>  power <span class="op">=</span> <span class="fl">0.80</span>,</span>
 <span>  prev <span class="op">=</span> <span class="fl">0.50</span>,</span>
 <span>  se.e <span class="op">=</span> <span class="fl">0.85</span>,</span>
@@ -488,33 +461,7 @@ sample size can be calculated as follows:</p>
 <span><span class="co">#&gt;   N_se_required = 164</span></span>
 <span><span class="co">#&gt;   N_sp_required = 98</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; NOTE: n is the total sample size.</span></span>
-<span></span>
-<span></span>
-<span><span class="co"># Required endpoint-specific power</span></span>
-<span><span class="va">ss_conv</span><span class="op">$</span><span class="va">power_endpoint</span></span>
-<span><span class="co">#&gt; [1] 0.9</span></span>
-<span></span>
-<span><span class="co"># Required total sample size for each endpoint</span></span>
-<span><span class="va">ss_conv</span><span class="op">$</span><span class="va">N_se_required</span></span>
-<span><span class="co">#&gt; [1] 164</span></span>
-<span><span class="va">ss_conv</span><span class="op">$</span><span class="va">N_sp_required</span></span>
-<span><span class="co">#&gt; [1] 98</span></span>
-<span><span class="co"># Final total sample size</span></span>
-<span><span class="va">ss_conv</span><span class="op">$</span><span class="va">n</span> <span class="co"># max(N_se_required, N_sp_required)</span></span>
-<span><span class="co">#&gt; [1] 164</span></span>
-<span><span class="co"># Expected subgroup sizes</span></span>
-<span><span class="va">ss_conv</span><span class="op">$</span><span class="va">n_dis</span>    <span class="co"># n * prev</span></span>
-<span><span class="co">#&gt; [1] 82</span></span>
-<span><span class="va">ss_conv</span><span class="op">$</span><span class="va">n_nondis</span> <span class="co"># n * (1 - prev)</span></span>
-<span><span class="co">#&gt; [1] 82</span></span>
-<span><span class="co"># Achieved endpoint-specific and overall powers</span></span>
-<span><span class="va">ss_conv</span><span class="op">$</span><span class="va">power_se</span></span>
-<span><span class="co">#&gt; [1] 0.9012398</span></span>
-<span><span class="va">ss_conv</span><span class="op">$</span><span class="va">power_sp</span></span>
-<span><span class="co">#&gt; [1] 0.9929351</span></span>
-<span><span class="va">ss_conv</span><span class="op">$</span><span class="va">power</span></span>
-<span><span class="co">#&gt; [1] 0.8948726</span></span></code></pre></div>
+<span><span class="co">#&gt; NOTE: n is the total sample size.</span></span></code></pre></div>
 <p>For an assumed disease prevalence of 50%, achieving 90% power for
 sensitivity requires a total sample size of 164 participants, whereas
 achieving the same power for specificity requires 98 participants. The
@@ -553,52 +500,6 @@ whereas the conventional approach requires each endpoint to achieve a
 prespecified power. The conventional approach may therefore require more
 participants than necessary to achieve at least the target overall
 power.</p>
-<div class="section level4">
-<h4 id="changing-the-endpoint-specific-power">Changing the endpoint-specific power<a class="anchor" aria-label="anchor" href="#changing-the-endpoint-specific-power"></a>
-</h4>
-<p>The argument <code>power_endpoint</code> allows users to specify an
-alternative endpoint-specific power.</p>
-<p>Under independence, this value must be at least the square root of
-the target overall power.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ss_conv_sqrt</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ss.copr.conv.html">ss.copr.conv</a></span><span class="op">(</span></span>
-<span>  power <span class="op">=</span> <span class="fl">0.80</span>,</span>
-<span>  prev <span class="op">=</span> <span class="fl">0.50</span>,</span>
-<span>  se.e <span class="op">=</span> <span class="fl">0.85</span>,</span>
-<span>  se.min <span class="op">=</span> <span class="fl">0.70</span>,</span>
-<span>  sp.e <span class="op">=</span> <span class="fl">0.85</span>,</span>
-<span>  sp.min <span class="op">=</span> <span class="fl">0.65</span>,</span>
-<span>  power_endpoint <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt</a></span><span class="op">(</span><span class="fl">0.80</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">ss_conv_sqrt</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;                Single-test design (sample size calculation)</span></span>
-<span><span class="co">#&gt;      Wald normal approximation (conventional per-endpoint sample size) </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;               n = 162</span></span>
-<span><span class="co">#&gt;           n_dis = 81</span></span>
-<span><span class="co">#&gt;        n_nondis = 81</span></span>
-<span><span class="co">#&gt;            prev = 0.5</span></span>
-<span><span class="co">#&gt;       sig.level = 0.025</span></span>
-<span><span class="co">#&gt;     alternative = one.sided</span></span>
-<span><span class="co">#&gt;           power = 0.8902265</span></span>
-<span><span class="co">#&gt;        power_se = 0.8971327</span></span>
-<span><span class="co">#&gt;        power_sp = 0.9923019</span></span>
-<span><span class="co">#&gt;       ci_method = wald</span></span>
-<span><span class="co">#&gt;           exact = FALSE</span></span>
-<span><span class="co">#&gt;    target_power = 0.8</span></span>
-<span><span class="co">#&gt;  power_endpoint = 0.8944272</span></span>
-<span><span class="co">#&gt;   N_se_required = 162</span></span>
-<span><span class="co">#&gt;   N_sp_required = 96</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; NOTE: n is the total sample size.</span></span></code></pre></div>
-<p>Using this endpoint-specific power reduces the required total sample
-size from 164 to 162 participants, with an overall power of 89.02%.</p>
-<p>However, the required sample size is still larger than that obtained
-using the joint approach, because the conventional approach still
-requires both endpoints to achieve a prespecified power.</p>
-</div>
 </div>
 <div class="section level3">
 <h3 id="example-5-sample-size-for-different-prevalence">Example 5: Sample size for different prevalence<a class="anchor" aria-label="anchor" href="#example-5-sample-size-for-different-prevalence"></a>
@@ -610,7 +511,7 @@ prevalence.</p>
 disease prevalence while keeping all other planning assumptions fixed.
 This allows us to investigate how the required total sample size changes
 with disease prevalence.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">prev_values</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">0.35</span>, <span class="fl">0.70</span>, by <span class="op">=</span> <span class="fl">0.01</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">sample_sizes</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">prev_values</span>, <span class="kw">function</span><span class="op">(</span><span class="va">prev</span><span class="op">)</span> <span class="op">{</span></span>
@@ -623,7 +524,7 @@ with disease prevalence.</p>
 <span>    sp.min <span class="op">=</span> <span class="fl">0.65</span></span>
 <span>  <span class="op">)</span><span class="op">$</span><span class="va">n</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
 <span>  <span class="va">prev_values</span> <span class="op">*</span> <span class="fl">100</span>,</span>
 <span>  <span class="va">sample_sizes</span>,</span>
@@ -654,7 +555,7 @@ numbers of diseased and non-diseased individuals rather than a total
 sample size and disease prevalence.</p>
 <p>We use the sample size obtained from the joint approach in Example
 1.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n_dis</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">ss_joint</span><span class="op">$</span><span class="va">n</span> <span class="op">*</span> <span class="va">ss_joint</span><span class="op">$</span><span class="va">prev</span><span class="op">)</span></span>
 <span><span class="va">n_nondis</span> <span class="op">&lt;-</span> <span class="va">ss_joint</span><span class="op">$</span><span class="va">n</span> <span class="op">-</span> <span class="va">n_dis</span></span>
 <span></span>
@@ -687,7 +588,7 @@ is rejected.</li>
 </ul>
 <p>The empirical power can be compared with the power obtained using the
 normal approximation.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  Endpoint <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Sensitivity"</span>, <span class="st">"Specificity"</span>,</span>
 <span>               <span class="st">"Overall"</span><span class="op">)</span>,</span>
@@ -710,61 +611,6 @@ Carlo variability.</p>
 <p>The simulation assumes fixed numbers of diseased and non-diseased
 individuals and does not simulate random variation in disease
 prevalence.</p>
-</div>
-<div class="section level3">
-<h3 id="additional-functionality-exact-binomial-power-experimental">Additional functionality: Exact binomial power (experimental)<a class="anchor" aria-label="anchor" href="#additional-functionality-exact-binomial-power-experimental"></a>
-</h3>
-<p>As an alternative to the normal approximation,
-<code><a href="../reference/power.copr.test.html">power.copr.test()</a></code> provides an experimental option for
-sample size and power calculations based on exact binomial rejection
-probabilities for the selected Wald or logit test.</p>
-<p>Using the same planning assumptions as in Example 1, the required
-sample size can be calculated by setting <code>exact = TRUE</code>.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ss_exact</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/power.copr.test.html">power.copr.test</a></span><span class="op">(</span></span>
-<span>  power<span class="op">=</span><span class="fl">0.80</span>,</span>
-<span>  prev <span class="op">=</span> <span class="fl">0.50</span>,</span>
-<span>  se.e <span class="op">=</span> <span class="fl">0.85</span>,</span>
-<span>  se.min <span class="op">=</span> <span class="fl">0.70</span>,</span>
-<span>  sp.e <span class="op">=</span> <span class="fl">0.85</span>,</span>
-<span>  sp.min <span class="op">=</span> <span class="fl">0.65</span>,</span>
-<span>  exact <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">ss_exact</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;      Single-test design (sample size calculation)</span></span>
-<span><span class="co">#&gt;               Exact binomial (Wald test) </span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;               n = 127</span></span>
-<span><span class="co">#&gt;           n_dis = 64</span></span>
-<span><span class="co">#&gt;        n_nondis = 63</span></span>
-<span><span class="co">#&gt;            prev = 0.5</span></span>
-<span><span class="co">#&gt;       sig.level = 0.025</span></span>
-<span><span class="co">#&gt;     alternative = one.sided</span></span>
-<span><span class="co">#&gt;           power = 0.8086395</span></span>
-<span><span class="co">#&gt;        power_se = 0.8453181</span></span>
-<span><span class="co">#&gt;        power_sp = 0.9566096</span></span>
-<span><span class="co">#&gt;       ci_method = wald</span></span>
-<span><span class="co">#&gt;           exact = TRUE</span></span>
-<span><span class="co">#&gt;    target_power = 0.8</span></span>
-<span><span class="co">#&gt;      exact_rule = first</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; NOTE: n is the total sample size.</span></span></code></pre></div>
-<p>Unlike the normal approximation, exact binomial power does not
-necessarily increase with the total sample size due to the discrete
-nature of the binomial distribution.</p>
-<p>For sample size determination, the argument <code>exact_rule</code>
-controls how the sample size is selected:</p>
-<ul>
-<li>
-<code>"first"</code> (default): selects the first sample size
-reaching the target within the search.</li>
-<li>
-<code>"stays_above"</code>: aims to identify a sample size beyond
-which power remains above the target within the evaluated search
-range.</li>
-</ul>
 </div>
 </div>
 <div class="section level2">
@@ -870,8 +716,8 @@ of diseased and non-diseased individuals, respectively.</p>
 <p>Assuming independence of the endpoint-specific tests, overall power
 is the product of the endpoint-specific powers <span class="citation">(Stark and Zapf 2020; Stark et al. 2022)</span>:</p>
 <p><span class="math display">\[
-\mathrm{Power}{\mathrm{overall}} =
-\mathrm{Power}{\mathrm{Se}} \times
+\mathrm{Power}_{\mathrm{overall}} =
+\mathrm{Power}_{\mathrm{Se}} \times
 \mathrm{Power}_{\mathrm{Sp}}.
 \]</span></p>
 <p>Equivalently, in terms of Type II error probabilities:</p>
@@ -898,9 +744,9 @@ E(n_{ND}) = N(1-\pi).
 endpoint-specific powers are calculated using these expected subgroup
 sizes. Overall power is therefore approximated as:</p>
 <p><span class="math display">\[
-\mathrm{Power}{\mathrm{overall}}(N,\pi)
+\mathrm{Power}_{\mathrm{overall}}(N,\pi)
 \approx
-\mathrm{Power}{\mathrm{Se}}(N\pi)
+\mathrm{Power}_{\mathrm{Se}}(N\pi)
 \times
 \mathrm{Power}_{\mathrm{Sp}}(N(1-\pi)).
 \]</span></p>
@@ -922,12 +768,12 @@ Depending on disease prevalence, one endpoint may drive the total sample
 size, while the other achieves a higher power than initially specified.
 This may lead to an overpowered study, particularly at low or high
 disease prevalence (see Example 4).</p>
-<p>To avoid unnecessarily large sample sizes, <span class="citation">(Stark and Zapf 2020; Stark et al. 2022)</span>
-proposed an optimal sample size calculation based on the target overall
-power. Following this methodological framework, this package allows the
-endpoint-specific powers to differ depending on disease prevalence and
-the other planning assumptions.</p>
-<p>For a given disease prevalence <span class="math inline">\(\pi\)</span> (and othe study assumption), the
+<p>To avoid unnecessarily large sample sizes, <span class="citation">(Stark and Zapf 2020)</span> proposed an optimal sample
+size calculation based on the target overall power. Following this
+methodological framework, this package allows the endpoint-specific
+powers to differ depending on disease prevalence and the other planning
+assumptions.</p>
+<p>For a given disease prevalence <span class="math inline">\(\pi\)</span> (and other study assumption), the
 objective is to identify the smallest integer total sample size <span class="math inline">\(N\)</span> for which the calculated overall power
 achieves the target overall power <span class="math inline">\(1-\beta_{\mathrm{target}}\)</span>:</p>
 <p><span class="math display">\[
@@ -943,147 +789,10 @@ equation proposed by <span class="citation">Stark and Zapf
 bisection search. This procedure assumes that the calculated overall
 power is non-decreasing with sample size.</p>
 </div>
-<div class="section level3">
-<h3 id="supported-study-designs">Supported study designs<a class="anchor" aria-label="anchor" href="#supported-study-designs"></a>
-</h3>
-<p>The choice of study design depends on whether the objective is to
-evaluate a single diagnostic test against fixed performance thresholds
-or to compare two diagnostic tests.</p>
-<p><code>DxPower</code> supports two main types of confirmatory
-diagnostic accuracy studies:</p>
-<ul>
-<li><p><strong>Single-test design:</strong> the objective is to
-demonstrate that the sensitivity and specificity of a diagnostic test
-exceed prespecified minimum acceptable values.</p></li>
-<li>
-<p><strong>Comparative design:</strong> the objective is to compare
-the sensitivity and specificity of an experimental diagnostic test with
-those of a comparator test. Two designs are supported:</p>
-<ul>
-<li><p><strong>Unpaired design:</strong> each participant undergoes
-either the experimental or the comparator test.</p></li>
-<li><p><strong>Paired design:</strong> each participant undergoes both
-diagnostic tests.</p></li>
-</ul>
-</li>
-</ul>
-<p>In all designs, participants undergo the reference standard to
-determine their true disease status.</p>
-<table class="table">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
-<thead><tr class="header">
-<th>Study design</th>
-<th>Main function</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td>Single-test</td>
-<td><code><a href="../reference/power.copr.test.html">power.copr.test()</a></code></td>
-</tr>
-<tr class="even">
-<td>Unpaired comparative</td>
-<td><code>power.copr.comp.test(..., design = "unpaired")</code></td>
-</tr>
-<tr class="odd">
-<td>Paired comparative</td>
-<td><code>power.copr.comp.test(..., design = "paired")</code></td>
-</tr>
-</tbody>
-</table>
-<p>The general statistical framework applies to all supported study
-designs. However, the formulation of the endpoint-specific hypotheses
-and the calculation of endpoint-specific power depend on the study
-design.</p>
-</div>
 </div>
 <div class="section level2">
-<h2 id="using-dxpower">Using DxPower<a class="anchor" aria-label="anchor" href="#using-dxpower"></a>
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<div class="section level3">
-<h3 id="sample-size-calculation">Sample size calculation<a class="anchor" aria-label="anchor" href="#sample-size-calculation"></a>
-</h3>
-<p><code>power.copr.test(power = ...)</code> computes the required total
-sample size for a single-test design with co-primary endpoints, given
-the target overall power, assumed true disease prevalence (<span class="math inline">\(\pi\)</span>), and expected sensitivity and
-specificity.</p>
-<p>For single-test designs, N represents the total sample size.</p>
-</div>
-<div class="section level3">
-<h3 id="power-calculation">Power calculation<a class="anchor" aria-label="anchor" href="#power-calculation"></a>
-</h3>
-<p><code>power.copr.test(N = ...)</code> computes the achieved overall
-power for a single-test design with co-primary endpoints, given a fixed
-total sample size, assumed true disease prevalence (<span class="math inline">\(\pi\)</span>) and expected sensitivity and
-specificity.</p>
-<p><strong>Remark</strong><br>
-By default (<code>exact = FALSE</code>), sample size determination and
-power evaluation rely on the same asymptotic normal approximation
-framework, ensuring mathematical consistency. With
-<code>exact = TRUE</code>, power is calculated using exact binomial
-rejection probability instead. Because exact power may not increase
-monotonically with the sample size <span class="math inline">\(N\)</span> (it is more a sawtooth function of
-<span class="math inline">\(N\)</span>), the required sample size is
-founded by scanning over integer values of <span class="math inline">\(N\)</span>. The <code>exact_rule</code> argument
-selects either the smallest <span class="math inline">\(N\)</span>
-reaching the target power (<code>"first"</code>) or the smallest <span class="math inline">\(N\)</span> from which the power stays at or above
-the target (<code>"stays_above"</code>).</p>
-</div>
-<div class="section level3">
-<h3 id="comparative-designs">Comparative designs<a class="anchor" aria-label="anchor" href="#comparative-designs"></a>
-</h3>
-<p><code><a href="../reference/power.copr.comp.test.html">power.copr.comp.test()</a></code> calculates sample size or overall
-power when comparing an experimental test with a comparator test.
-Superiority and non-inferiority hypotheses, or combinations of both, are
-supported for sensitivity and specificity (<code>type.se</code>,
-<code>type.sp</code>, margins <code>delta.se</code>,
-<code>delta.sp</code>).</p>
-<ul>
-<li>
-<code>design = "unpaired"</code>: participants are allocated to one
-of the two tests, assuming a fixed 1:1 allocation. The variance
-estimator under the null is set by <code>variance</code>
-(<code>"null"</code>, <code>"pooled"</code> or
-<code>"unpooled"</code>).</li>
-<li>
-<code>design = "paired"</code>: all participants receive both tests.
-The discordance probabilities <code>psi.d</code> and <code>psi.nd</code>
-must be given (if not given the function has by default the minimum
-supported discordance probabilities values available see ? help
-function). Superiority uses the Miettinen-based formula, while
-non-inferiority uses the Liu score method.</li>
-</ul>
-<p>The default significance level <code>alpha</code> is one-sided
-(default 0.025) as for the single-test design. The overall power is
-again the product of the two endpoint-specific powers.</p>
-</div>
-<div class="section level3">
-<h3 id="conventional-sample-size">Conventional sample size<a class="anchor" aria-label="anchor" href="#conventional-sample-size"></a>
-</h3>
-<p><code><a href="../reference/ss.copr.conv.html">ss.copr.conv()</a></code> implements the conventional three-step
-approach of Stark et al. (2022). It calculates the number of diseased
-subjects needed for the sensitivity and the number of non-diseased
-subjects needed for the specificity, each based on a predefined
-endpoint-specific power (i.e., generally above the target power). By
-default, the endpoint-specific power is set to 1 - (1 - power) / 2.
-These required numbers are adjusted for disease prevalence (i.e. divided
-by the prevalence and by one minus the prevalence, respectively), and
-the larger (maximum) resulting total sample size is selected. The
-endpoint with the smaller sample size generally achieves higher power
-than its predefined target, so the overall power is typically above the
-desired target.</p>
-</div>
-<div class="section level3">
-<h3 id="empirical-simulated-power">Empirical (simulated) power<a class="anchor" aria-label="anchor" href="#empirical-simulated-power"></a>
-</h3>
-<p><code><a href="../reference/power.copr.emp.html">power.copr.emp()</a></code> and <code><a href="../reference/power.copr.comp.emp.html">power.copr.comp.emp()</a></code>
-give vectorised Monte Carlo estimates of overall power for the
-single-test and the unpaired comparative design. They are used to check
-the analytic results. The two functions are not interchangeable because
-the unpaired comparative design also accounts for the estimated accuracy
-of the comparator test.</p>
 <div id="refs" class="references csl-bib-body hanging-indent">
 <div id="ref-ema2009" class="csl-entry">
 EMA. 2009. <em>Guideline on Clinical Evaluation of Diagnostic
@@ -1105,7 +814,6 @@ Stark, Maria, and Antonia Zapf. 2020. <span>“Sample Size Calculation and
 Re-Estimation Based on the Prevalence in a Single-Arm Confirmatory
 Diagnostic Accuracy Study.”</span> <em>Statistical Methods in Medical
 Research</em> 29 (10): 2958–71. <a href="https://doi.org/10.1177/0962280220913588" class="external-link">https://doi.org/10.1177/0962280220913588</a>.
-</div>
 </div>
 </div>
 </div>

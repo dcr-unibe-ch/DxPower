@@ -2,7 +2,7 @@
 
 ## Introduction
 
-`DxPower` in an R package for planning confirmatory diagnostic accuracy
+`DxPower` is an R package for planning confirmatory diagnostic accuracy
 studies with binary co-primary endpoints (sensitivity and specificity).
 It provides tools for sample size determination and power evaluation
 under prespecified study assumptions.
@@ -10,8 +10,8 @@ under prespecified study assumptions.
 This vignette illustrates how to perform and interpret sample size and
 power calculations for single-test diagnostic accuracy studies. Further
 details on the underlying statistical methodology are provided at the
-end. Comparative designs are described in a separate vignette,
-*Comparative Diagnostic Accuracy Studies*.
+end. Comparative designs are described in a separate
+[`vignette("comparative_design")`](https://dcr-unibe-ch.github.io/DxPower/articles/comparative_design.md).
 
 Load the package into your R session:
 
@@ -137,22 +137,6 @@ ss_joint
 #>    target_power = 0.8
 #> 
 #> NOTE: n is the total sample size.
-
-# Accessing individual results
-ss_joint$n # Required total sample size
-#> [1] 134
-ss_joint$n_dis # Expected number of diseased individuals
-#> [1] 67
-ss_joint$n_nondis  # Expected number of non-diseased individuals
-#> [1] 67
-ss_joint$power # Achieved overall power
-#> [1] 0.8018057
-ss_joint$power_se # individual power for sensitivity
-#> [1] 0.8220385
-ss_joint$power_sp # individual power for specificity
-#> [1] 0.9753871
-ss_joint$power_se*ss_joint$power_sp # product of the endpoint-specific powers = overall power
-#> [1] 0.8018057
 ```
 
 The function determines the smallest integer total sample size for which
@@ -203,17 +187,6 @@ pwr_fixed
 #>           exact = FALSE
 #> 
 #> NOTE: n is the total sample size.
-
-
-#Accessing individual results
-pwr_fixed$n
-#> [1] 122
-pwr_fixed$power
-#> [1] 0.7473071
-pwr_fixed$power_se
-#> [1] 0.7780389
-pwr_fixed$power_sp
-#> [1] 0.960501
 ```
 
 The function returns the power for each endpoint and the overall power
@@ -232,7 +205,7 @@ All other planning assumptions remain unchanged.
 
 ``` r
 
-ss_logit <- update <- power.copr.test(
+ss_logit <-  power.copr.test(
   power = 0.80,
   prev = 0.50,
   se.e = 0.85,
@@ -359,32 +332,6 @@ ss_conv
 #>   N_sp_required = 98
 #> 
 #> NOTE: n is the total sample size.
-
-
-# Required endpoint-specific power
-ss_conv$power_endpoint
-#> [1] 0.9
-
-# Required total sample size for each endpoint
-ss_conv$N_se_required
-#> [1] 164
-ss_conv$N_sp_required
-#> [1] 98
-# Final total sample size
-ss_conv$n # max(N_se_required, N_sp_required)
-#> [1] 164
-# Expected subgroup sizes
-ss_conv$n_dis    # n * prev
-#> [1] 82
-ss_conv$n_nondis # n * (1 - prev)
-#> [1] 82
-# Achieved endpoint-specific and overall powers
-ss_conv$power_se
-#> [1] 0.9012398
-ss_conv$power_sp
-#> [1] 0.9929351
-ss_conv$power
-#> [1] 0.8948726
 ```
 
 For an assumed disease prevalence of 50%, achieving 90% power for
@@ -433,57 +380,6 @@ the conventional approach requires each endpoint to achieve a
 prespecified power. The conventional approach may therefore require more
 participants than necessary to achieve at least the target overall
 power.
-
-#### Changing the endpoint-specific power
-
-The argument `power_endpoint` allows users to specify an alternative
-endpoint-specific power.
-
-Under independence, this value must be at least the square root of the
-target overall power.
-
-``` r
-
-ss_conv_sqrt <- ss.copr.conv(
-  power = 0.80,
-  prev = 0.50,
-  se.e = 0.85,
-  se.min = 0.70,
-  sp.e = 0.85,
-  sp.min = 0.65,
-  power_endpoint = sqrt(0.80)
-)
-
-ss_conv_sqrt
-#> 
-#>                Single-test design (sample size calculation)
-#>      Wald normal approximation (conventional per-endpoint sample size) 
-#> 
-#>               n = 162
-#>           n_dis = 81
-#>        n_nondis = 81
-#>            prev = 0.5
-#>       sig.level = 0.025
-#>     alternative = one.sided
-#>           power = 0.8902265
-#>        power_se = 0.8971327
-#>        power_sp = 0.9923019
-#>       ci_method = wald
-#>           exact = FALSE
-#>    target_power = 0.8
-#>  power_endpoint = 0.8944272
-#>   N_se_required = 162
-#>   N_sp_required = 96
-#> 
-#> NOTE: n is the total sample size.
-```
-
-Using this endpoint-specific power reduces the required total sample
-size from 164 to 162 participants, with an overall power of 89.02%.
-
-However, the required sample size is still larger than that obtained
-using the joint approach, because the conventional approach still
-requires both endpoints to achieve a prespecified power.
 
 ### Example 5: Sample size for different prevalence
 
@@ -613,63 +509,6 @@ The simulation assumes fixed numbers of diseased and non-diseased
 individuals and does not simulate random variation in disease
 prevalence.
 
-### Additional functionality: Exact binomial power (experimental)
-
-As an alternative to the normal approximation,
-[`power.copr.test()`](https://dcr-unibe-ch.github.io/DxPower/reference/power.copr.test.md)
-provides an experimental option for sample size and power calculations
-based on exact binomial rejection probabilities for the selected Wald or
-logit test.
-
-Using the same planning assumptions as in Example 1, the required sample
-size can be calculated by setting `exact = TRUE`.
-
-``` r
-
-ss_exact <- power.copr.test(
-  power=0.80,
-  prev = 0.50,
-  se.e = 0.85,
-  se.min = 0.70,
-  sp.e = 0.85,
-  sp.min = 0.65,
-  exact = TRUE
-)
-
-ss_exact
-#> 
-#>      Single-test design (sample size calculation)
-#>               Exact binomial (Wald test) 
-#> 
-#>               n = 127
-#>           n_dis = 64
-#>        n_nondis = 63
-#>            prev = 0.5
-#>       sig.level = 0.025
-#>     alternative = one.sided
-#>           power = 0.8086395
-#>        power_se = 0.8453181
-#>        power_sp = 0.9566096
-#>       ci_method = wald
-#>           exact = TRUE
-#>    target_power = 0.8
-#>      exact_rule = first
-#> 
-#> NOTE: n is the total sample size.
-```
-
-Unlike the normal approximation, exact binomial power does not
-necessarily increase with the total sample size due to the discrete
-nature of the binomial distribution.
-
-For sample size determination, the argument `exact_rule` controls how
-the sample size is selected:
-
-- `"first"` (default): selects the first sample size reaching the target
-  within the search.
-- `"stays_above"`: aims to identify a sample size beyond which power
-  remains above the target within the evaluated search range.
-
 ## Statistical framework
 
 `DxPower` considers confirmatory diagnostic accuracy studies in which
@@ -747,8 +586,8 @@ Assuming independence of the endpoint-specific tests, overall power is
 the product of the endpoint-specific powers (Stark and Zapf 2020; Stark
 et al. 2022):
 
-\\ \mathrm{Power}{\mathrm{overall}} = \mathrm{Power}{\mathrm{Se}} \times
-\mathrm{Power}\_{\mathrm{Sp}}. \\
+\\ \mathrm{Power}\_{\mathrm{overall}} = \mathrm{Power}\_{\mathrm{Se}}
+\times \mathrm{Power}\_{\mathrm{Sp}}. \\
 
 Equivalently, in terms of Type II error probabilities:
 
@@ -770,8 +609,8 @@ For the asymptotic approach implemented in this package, the
 endpoint-specific powers are calculated using these expected subgroup
 sizes. Overall power is therefore approximated as:
 
-\\ \mathrm{Power}{\mathrm{overall}}(N,\pi) \approx
-\mathrm{Power}{\mathrm{Se}}(N\pi) \times
+\\ \mathrm{Power}\_{\mathrm{overall}}(N,\pi) \approx
+\mathrm{Power}\_{\mathrm{Se}}(N\pi) \times
 \mathrm{Power}\_{\mathrm{Sp}}(N(1-\pi)). \\
 
 This approximation does not account for random variation in the subgroup
@@ -791,13 +630,13 @@ endpoint may drive the total sample size, while the other achieves a
 higher power than initially specified. This may lead to an overpowered
 study, particularly at low or high disease prevalence (see Example 4).
 
-To avoid unnecessarily large sample sizes, (Stark and Zapf 2020; Stark
-et al. 2022) proposed an optimal sample size calculation based on the
-target overall power. Following this methodological framework, this
-package allows the endpoint-specific powers to differ depending on
-disease prevalence and the other planning assumptions.
+To avoid unnecessarily large sample sizes, (Stark and Zapf 2020)
+proposed an optimal sample size calculation based on the target overall
+power. Following this methodological framework, this package allows the
+endpoint-specific powers to differ depending on disease prevalence and
+the other planning assumptions.
 
-For a given disease prevalence \\\pi\\ (and othe study assumption), the
+For a given disease prevalence \\\pi\\ (and other study assumption), the
 objective is to identify the smallest integer total sample size \\N\\
 for which the calculated overall power achieves the target overall power
 \\1-\beta\_{\mathrm{target}}\\:
@@ -811,119 +650,7 @@ proposed by Stark and Zapf (2020), the required sample size is
 determined directly using a bisection search. This procedure assumes
 that the calculated overall power is non-decreasing with sample size.
 
-### Supported study designs
-
-The choice of study design depends on whether the objective is to
-evaluate a single diagnostic test against fixed performance thresholds
-or to compare two diagnostic tests.
-
-`DxPower` supports two main types of confirmatory diagnostic accuracy
-studies:
-
-- **Single-test design:** the objective is to demonstrate that the
-  sensitivity and specificity of a diagnostic test exceed prespecified
-  minimum acceptable values.
-
-- **Comparative design:** the objective is to compare the sensitivity
-  and specificity of an experimental diagnostic test with those of a
-  comparator test. Two designs are supported:
-
-  - **Unpaired design:** each participant undergoes either the
-    experimental or the comparator test.
-
-  - **Paired design:** each participant undergoes both diagnostic tests.
-
-In all designs, participants undergo the reference standard to determine
-their true disease status.
-
-| Study design | Main function |
-|----|----|
-| Single-test | [`power.copr.test()`](https://dcr-unibe-ch.github.io/DxPower/reference/power.copr.test.md) |
-| Unpaired comparative | `power.copr.comp.test(..., design = "unpaired")` |
-| Paired comparative | `power.copr.comp.test(..., design = "paired")` |
-
-The general statistical framework applies to all supported study
-designs. However, the formulation of the endpoint-specific hypotheses
-and the calculation of endpoint-specific power depend on the study
-design.
-
-## Using DxPower
-
-### Sample size calculation
-
-`power.copr.test(power = ...)` computes the required total sample size
-for a single-test design with co-primary endpoints, given the target
-overall power, assumed true disease prevalence (\\\pi\\), and expected
-sensitivity and specificity.
-
-For single-test designs, N represents the total sample size.
-
-### Power calculation
-
-`power.copr.test(N = ...)` computes the achieved overall power for a
-single-test design with co-primary endpoints, given a fixed total sample
-size, assumed true disease prevalence (\\\pi\\) and expected sensitivity
-and specificity.
-
-**Remark**  
-By default (`exact = FALSE`), sample size determination and power
-evaluation rely on the same asymptotic normal approximation framework,
-ensuring mathematical consistency. With `exact = TRUE`, power is
-calculated using exact binomial rejection probability instead. Because
-exact power may not increase monotonically with the sample size \\N\\
-(it is more a sawtooth function of \\N\\), the required sample size is
-founded by scanning over integer values of \\N\\. The `exact_rule`
-argument selects either the smallest \\N\\ reaching the target power
-(`"first"`) or the smallest \\N\\ from which the power stays at or above
-the target (`"stays_above"`).
-
-### Comparative designs
-
-[`power.copr.comp.test()`](https://dcr-unibe-ch.github.io/DxPower/reference/power.copr.comp.test.md)
-calculates sample size or overall power when comparing an experimental
-test with a comparator test. Superiority and non-inferiority hypotheses,
-or combinations of both, are supported for sensitivity and specificity
-(`type.se`, `type.sp`, margins `delta.se`, `delta.sp`).
-
-- `design = "unpaired"`: participants are allocated to one of the two
-  tests, assuming a fixed 1:1 allocation. The variance estimator under
-  the null is set by `variance` (`"null"`, `"pooled"` or `"unpooled"`).
-- `design = "paired"`: all participants receive both tests. The
-  discordance probabilities `psi.d` and `psi.nd` must be given (if not
-  given the function has by default the minimum supported discordance
-  probabilities values available see ? help function). Superiority uses
-  the Miettinen-based formula, while non-inferiority uses the Liu score
-  method.
-
-The default significance level `alpha` is one-sided (default 0.025) as
-for the single-test design. The overall power is again the product of
-the two endpoint-specific powers.
-
-### Conventional sample size
-
-[`ss.copr.conv()`](https://dcr-unibe-ch.github.io/DxPower/reference/ss.copr.conv.md)
-implements the conventional three-step approach of Stark et al. (2022).
-It calculates the number of diseased subjects needed for the sensitivity
-and the number of non-diseased subjects needed for the specificity, each
-based on a predefined endpoint-specific power (i.e., generally above the
-target power). By default, the endpoint-specific power is set to 1 -
-(1 - power) / 2. These required numbers are adjusted for disease
-prevalence (i.e. divided by the prevalence and by one minus the
-prevalence, respectively), and the larger (maximum) resulting total
-sample size is selected. The endpoint with the smaller sample size
-generally achieves higher power than its predefined target, so the
-overall power is typically above the desired target.
-
-### Empirical (simulated) power
-
-[`power.copr.emp()`](https://dcr-unibe-ch.github.io/DxPower/reference/power.copr.emp.md)
-and
-[`power.copr.comp.emp()`](https://dcr-unibe-ch.github.io/DxPower/reference/power.copr.comp.emp.md)
-give vectorised Monte Carlo estimates of overall power for the
-single-test and the unpaired comparative design. They are used to check
-the analytic results. The two functions are not interchangeable because
-the unpaired comparative design also accounts for the estimated accuracy
-of the comparator test.
+## References
 
 EMA. 2009. *Guideline on Clinical Evaluation of Diagnostic Agents*.
 Scientific Guideline CPMP/EWP/1119/98/Rev. 1. European Medicines Agency.
