@@ -290,6 +290,11 @@ power.copr.comp.test <- function(N = NULL,
       stop("psi.d must be greater than 0 for non-inferiority.")
     if (type.sp == "ni" && psi.nd == 0)
       stop("psi.nd must be greater than 0 for non-inferiority.")
+    # psi = 0 (given directly, or from rho = 1) leaves no variance
+    if (type.se == "ni" && psi.d == 0)
+      stop("psi.d must be greater than 0 for non-inferiority.")
+    if (type.sp == "ni" && psi.nd == 0)
+      stop("psi.nd must be greater than 0 for non-inferiority.")
     check_paired(se.c, se.e, sp.c, sp.e, psi.d, psi.nd,
                  delta.se, delta.sp, type.se, type.sp)
   } else {
